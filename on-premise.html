@@ -472,6 +472,10 @@ html:not(.js) .rv{opacity:1;transform:none}
 .tryit ul{margin:12px 0 16px;display:grid;gap:6px;list-style:none;padding:0}
 .tryit li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.6;color:var(--t2)}
 .tryit li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.prodcard .pnum{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin-bottom:12px}
+.prodcard p{flex:none;margin-top:14px;font-size:14.5px;line-height:1.7}
+.prodcard dl{margin:18px 0 0}
+.prodcard .go{margin-top:auto;padding-top:14px}
 /* 研究頁：內容全部保留，預設收合 */
 .fold{border-top:2px solid var(--ink);margin-top:clamp(28px,3.6vw,44px)}
 .fold>summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer;list-style:none;padding:18px 0}
@@ -720,6 +724,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
       <a href="hakka" data-route="hakka">客語</a>
       <a href="taigi" data-route="taigi">台語</a>
       <a href="indigenous" data-route="indig">族語</a>
+      <a href="products" data-route="products">產品</a>
       <a href="on-premise" data-route="onprem">地端部署</a>
       <a href="research" data-route="research">團隊與研究</a>
       <i class="ind" id="ind" aria-hidden="true"></i>
@@ -1173,6 +1178,26 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   </div>
 </section>
 
+<!-- ═════════ 產品系列 ═════════ -->
+<section class="view" id="v-products" data-title="產品｜MosaTalk 語音客服、MosaMinutes 會議記錄、MosaScore 通話分析 - Voxmosa">
+  <div class="ph">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="三項產品，都在你的機房裡跑。"><span aria-hidden="true">三項產品，</span><span aria-hidden="true">都在你的機房裡跑。<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Products</p>
+        <h1><span class="pname zh">產品</span><span class="psub">把語音辨識與語音合成，做成可以直接用的三個系統</span></h1>
+        <p class="lede">三項產品都部署在貴單位自己的伺服器上，音檔與逐字稿不離開機房。點進去看每一項的功能、規格與限制。</p>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap">
+      <div class="capcards prods"><a class="capcard prodcard rv" href="mosatalk" data-route="talk" style="--d:0"><span class="pnum">01</span><h3>MosaTalk</h3><span class="psb">AI 語音客服</span><p>客戶開網頁按下通話、或直撥既有的客服專線，就能和 AI 自然對談。</p><dl><div><dt>現況</dt><dd><span class="st">可用</span></dd></div><div><dt>語言</dt><dd><span class="st">國語、台語、英語</span></dd></div></dl><span class="go">→</span></a><a class="capcard prodcard rv" href="mosaminutes" data-route="minutes" style="--d:1"><span class="pnum">02</span><h3>MosaMinutes</h3><span class="psb">會議記錄</span><p>錄音或上傳檔案，自動產出逐字稿、分辨誰在說話、寫出摘要與待辦。</p><dl><div><dt>現況</dt><dd><span class="st">可用</span></dd></div><div><dt>語言</dt><dd><span class="st">國語、台語、英語</span></dd></div></dl><span class="go">→</span></a><a class="capcard prodcard rv" href="mosascore" data-route="score" style="--d:2"><span class="pnum">03</span><h3>MosaScore</h3><span class="psb">通話品質分析</span><p>把只能抽查 1~3% 的客服與電銷錄音，變成每一通都被完整聽過、逐句標上情緒與意圖分數。</p><dl><div><dt>現況</dt><dd><span class="st half">效度驗證中</span></dd></div><div><dt>錄音</dt><dd><span class="st">需雙聲道</span></dd></div></dl><span class="go">→</span></a></div>
+      <p class="fine rv" style="margin-top:26px">每一項都標明現況：做得到的寫可用，還在驗證的照實寫。 <a class="link" href="on-premise" data-route="onprem">為什麼三項產品都堅持地端部署</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- ═════════ 為什麼地端 ═════════ -->
 <section class="view on" id="v-onprem" data-title="地端 AI | 語音辨識、會議記錄與語音客服的私有化部署 - Voxmosa">
   <div class="ph wide">
@@ -1601,12 +1626,13 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   });
 
   /* ── 畫面切換（支援獨立多頁 SEO + History API 無縫轉場 + Hash 相容） ── */
-  var routes = ['home', 'hakka', 'taigi', 'indig', 'onprem', 'research', 'lang', 'talk', 'minutes', 'score', 'poc'];
+  var routes = ['home', 'hakka', 'taigi', 'indig', 'products', 'onprem', 'research', 'lang', 'talk', 'minutes', 'score', 'poc'];
   var fileMap = {
     'home': 'index.html',
     'hakka': 'hakka.html',
     'taigi': 'taigi.html',
     'indig': 'indigenous.html',
+    'products': 'products.html',
     'talk': 'mosatalk.html',
     'minutes': 'mosaminutes.html',
     'score': 'mosascore.html',
@@ -1661,7 +1687,8 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
     next.classList.add('on');
     if (curR !== null) window.scrollTo(0, 0);
     document.title = next.getAttribute('data-title');
-    tabs.forEach(function(a){ if (a.getAttribute('data-route') === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var navR = (r === 'talk' || r === 'minutes' || r === 'score') ? 'products' : r;
+    tabs.forEach(function(a){ if (a.getAttribute('data-route') === navR) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (pushUrl && window.history && history.pushState && location.protocol !== 'file:'){
       try { history.pushState({ route: r }, next.getAttribute('data-title'), cleanUrl(fileMap[r] || 'index.html')); } catch(err){}
     }
