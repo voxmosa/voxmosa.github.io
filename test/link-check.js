@@ -102,14 +102,14 @@ for (const [page, { src }] of pages) {
 // 導覽列在各頁之間應該一致。以首頁為準而不是寫死清單 —— 寫死等於把當下的
 // 不一致固化進測試：第一版列出五項，於是「團隊」只有首頁有這件事就沒被抓到。
 function navLabels(src) {
-  const start = src.indexOf('<a href="mosatalk"');
+  const start = src.indexOf('<nav class="tabs"');
   if (start < 0) return [];
   const out = [];
   for (const m of src.slice(start).matchAll(/<a\s[^>]*>([\s\S]*?)<\/a>/g)) {
     const text = m[1].replace(/<[^>]+>/g, "").trim();
     if (!text) continue;
     out.push(text);
-    if (text.startsWith("申請") || text.startsWith("Request")) break;   // CTA 是導覽列的最後一項
+    if (text === "合作洽詢" || text === "Contact us") break;   // CTA 是導覽列的最後一項
   }
   return out;
 }

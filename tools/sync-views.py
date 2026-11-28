@@ -17,7 +17,7 @@
     - 頁尾的主程式 <script>
 不複製的：<head> 的標題、描述、正式網址、結構化資料，以及頁首導覽列——這些每頁不同。
 
-哪個檔案對應哪個畫面，是從導覽列連結的 data-route 讀出來的，不必在這裡維護清單。
+哪個檔案對應哪個畫面，是從主程式的 fileMap 讀出來的，不必在這裡維護清單。
 """
 import pathlib, re, sys
 
@@ -46,10 +46,9 @@ def main_span(s):
 
 
 def routes(src):
-    """href → route，從首頁導覽列讀出來"""
-    head = src[src.index("<header"):src.index("</header>")]
-    # 導覽列連結不帶 .html（href="mosatalk"），對應回檔名
-    return {h + ".html": r for h, r in re.findall(r'<a href="([\w-]+)" data-route="(\w+)"', head)} | {"index.html": "home"}
+    """檔名 → route，從主程式的 fileMap 讀出來。
+    不從導覽列讀：產品頁（MosaTalk 等）不在導覽列上，但檔案還在，一樣要同步。"""
+    return {f: r for r, f in re.findall(r"'(\w+)': '([\w-]+\.html)'", src)}
 
 
 def sync_dir(d, lang_link):

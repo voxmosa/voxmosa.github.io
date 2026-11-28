@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voxmosa | On-prem speech AI for meeting minutes, voice agents and Taiwan's languages</title>
-<meta name="description" content="A speech AI team. MosaTalk real-time voice agents, MosaMinutes meeting minutes and MosaScore call analytics — supporting Mandarin, Taigi, Hakka, Indigenous languages and English, with every model deployed in your own server room.">
+<title>Voxmosa | Speech recognition and synthesis for Hakka, Taigi and Indigenous languages</title>
+<meta name="description" content="Speech recognition (speech to text) and speech synthesis (text to speech) for six Hakka accents, Taigi with Mandarin code-switching, and 42 Indigenous languages. We train the models ourselves, and they can run in your own server room.">
 <link rel="canonical" href="https://voxmosa.com/en/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://voxmosa.com/">
 <link rel="alternate" hreflang="en" href="https://voxmosa.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://voxmosa.com/">
 <meta property="og:title" content="Voxmosa | Speech AI that hears Taiwan, running in your own server room">
-<meta property="og:description" content="Mandarin, Taigi, Hakka, Indigenous languages and English, all transcribed into Traditional Chinese. Every model runs on your own servers, with no calls to any cloud AI service.">
+<meta property="og:description" content="Speech recognition and synthesis for Hakka, Taigi and Indigenous languages, trained in-house and deployable on your own servers.">
 <meta property="og:url" content="https://voxmosa.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -430,6 +430,38 @@ html:not(.js) .rv{opacity:1;transform:none}
 .qcards li{border:1.5px solid var(--ink);border-radius:6px;padding:16px 10px 13px;text-align:center}
 .qcards b{display:block;font:900 clamp(20px,2vw,26px)/1.2 var(--serif)}
 .qcards span{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;margin-top:10px;color:var(--mute)}
+/* 能力卡（首頁、語言總覽）：一種語言一張，辨識與合成的現況照實標 */
+.capcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px);margin-top:clamp(28px,3.6vw,44px)}
+.capcard{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:8px;padding:clamp(20px,2.2vw,28px);background:var(--paper);transition:transform .25s var(--e),box-shadow .25s}
+.capcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,20,19,.1)}
+.capcard h3{font:900 clamp(26px,2.6vw,34px)/1.2 var(--serif)}
+.capcard .psb{font:500 12px/1.5 var(--mono);color:var(--acc);margin-top:6px}
+.capcard dl{margin:18px 0 14px;border-top:2px solid var(--ink)}
+.capcard dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.capcard dt{font-weight:700}
+.capcard p{font-size:13.5px;color:var(--t2);flex:1}
+.capcard .go{align-self:flex-end;font-size:20px;margin-top:10px}
+.mx tbody th small{display:block;font:500 11px/1.4 var(--mono);color:var(--mute);margin-top:2px}
+.pl-listen{width:100%;max-width:440px}.pl-listen .kicker{margin-bottom:14px}
+.peoples{width:100%;max-width:440px}.peoples .kicker{margin-bottom:14px}
+.peoples ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.peoples li{border:1.5px solid var(--ink);border-radius:6px;padding:10px 6px;text-align:center;font:700 15px/1.3 var(--serif)}
+.demo-static{max-width:520px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:clamp(20px,2.6vw,32px)}
+.person{border-top:2px solid var(--ink);padding-top:16px}
+.person .role{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--acc)}
+.person h3{font:900 clamp(24px,2.4vw,30px)/1.3 var(--serif);margin:10px 0 6px}
+.person h3 span{font-size:.7em;margin-left:6px}
+.person .ttl{font-weight:700;font-size:15px;margin-bottom:6px}
+.person p{font-size:14.5px;color:var(--t2);line-height:1.65}
+/* 研究頁：內容全部保留，預設收合 */
+.fold{border-top:2px solid var(--ink);margin-top:clamp(28px,3.6vw,44px)}
+.fold>summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer;list-style:none;padding:18px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0}
+.fold>summary::after{content:"＋";font:500 20px/1 var(--mono);color:var(--acc)}
+.fold[open]>summary::after{content:"－"}
+@media(max-width:860px){.capcards{grid-template-columns:1fr}.peoples ul{grid-template-columns:repeat(3,1fr)}}
 /* 客語六腔合成示範：沒有 JavaScript 時用瀏覽器原生播放器；有 JS 時整張卡片就是播放鍵 */
 .qcards.tts li{position:relative;transition:background-color .2s,color .2s}
 .qcards.tts audio{display:block;width:100%;height:34px;margin-top:10px}
@@ -667,30 +699,29 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="nav-in">
     <a class="logo" href="./" data-route="home" aria-label="Voxmosa home"><svg class="wm" aria-hidden="true" focusable="false" viewBox="3.30 19.60 640.96 94.90" fill="none"><path class="wv" d="M31.15 112.00 3.30 19.60H14.78L40.00 105.27H41.71L66.92 19.60H78.41L50.56 112.00Z" fill="currentColor"/><g transform="translate(88.24, 44.66) scale(0.5844)" stroke="currentColor" stroke-linecap="round" fill="none"><circle class="wc" cx="60" cy="60" r="51" stroke-width="17" pathLength="1"/><path class="wa a1" style="--k:0" d="M118.1 8 A78 78 0 0 1 118.1 112" stroke-width="13"/><path class="wa a2" style="--k:1" d="M150.1 8 A104 104 0 0 1 150.1 112" stroke-width="13"/><path class="wa a3" style="--k:2" d="M179.1 8 A130 130 0 0 1 179.1 112" stroke-width="13"/></g><g fill="currentColor"><path class="wl" style="--i:0" d="M200.08 112.00 225.95 79.26 200.87 47.45H213.41L232.68 72.40H234.53L253.67 47.45H266.34L241.13 79.26L267.00 112.00H254.33L234.53 86.26H232.68L212.88 112.00Z"/><path class="wl" style="--i:1" d="M298.16 112.00V47.45H308.32V55.50H310.17Q312.02 52.07 316.24 49.17Q320.46 46.26 328.12 46.26Q335.64 46.26 340.33 49.56Q345.02 52.86 347.13 57.62H348.98Q351.22 52.86 355.77 49.56Q360.33 46.26 368.51 46.26Q374.98 46.26 379.86 48.90Q384.75 51.54 387.59 56.49Q390.42 61.44 390.42 68.31V112.00H380.00V69.23Q380.00 62.76 376.23 59.00Q372.47 55.24 365.74 55.24Q358.61 55.24 354.06 59.86Q349.50 64.48 349.50 73.19V112.00H339.08V69.23Q339.08 62.76 335.31 59.00Q331.55 55.24 324.82 55.24Q317.69 55.24 313.14 59.86Q308.58 64.48 308.58 73.19V112.00Z"/><path class="wl" style="--i:2" d="M448.11 113.85Q438.34 113.85 430.88 109.76Q423.42 105.66 419.27 98.21Q415.11 90.75 415.11 80.58V78.87Q415.11 68.84 419.27 61.31Q423.42 53.79 430.88 49.70Q438.34 45.60 448.11 45.60Q457.88 45.60 465.33 49.70Q472.79 53.79 476.95 61.31Q481.11 68.84 481.11 78.87V80.58Q481.11 90.75 476.95 98.21Q472.79 105.66 465.33 109.76Q457.88 113.85 448.11 113.85ZM448.11 104.48Q458.40 104.48 464.54 97.94Q470.68 91.41 470.68 80.32V79.13Q470.68 68.04 464.54 61.51Q458.40 54.98 448.11 54.98Q437.94 54.98 431.74 61.51Q425.54 68.04 425.54 79.13V80.32Q425.54 91.41 431.74 97.94Q437.94 104.48 448.11 104.48Z"/><path class="wl" style="--i:3" d="M532.46 113.85Q520.44 113.85 512.19 108.30Q503.94 102.76 502.23 90.75L512.13 88.50Q513.18 94.84 516.09 98.47Q518.99 102.10 523.28 103.62Q527.57 105.14 532.46 105.14Q539.72 105.14 543.94 102.23Q548.16 99.33 548.16 94.44Q548.16 89.43 544.14 87.38Q540.11 85.34 533.12 84.02L527.70 83.09Q521.50 82.04 516.35 79.79Q511.20 77.55 508.17 73.72Q505.13 69.89 505.13 64.08Q505.13 55.37 511.86 50.49Q518.60 45.60 529.68 45.60Q540.64 45.60 547.44 50.55Q554.24 55.50 556.22 64.48L546.45 66.99Q545.26 59.99 540.77 57.15Q536.28 54.32 529.68 54.32Q523.08 54.32 519.26 56.76Q515.43 59.20 515.43 63.95Q515.43 68.57 519.06 70.75Q522.69 72.93 528.76 73.98L534.17 74.91Q541.04 76.10 546.51 78.14Q551.99 80.19 555.23 84.02Q558.46 87.84 558.46 94.05Q558.46 103.55 551.40 108.70Q544.34 113.85 532.46 113.85Z"/><path class="wl" style="--i:4" d="M602.42 113.85Q595.68 113.85 590.14 111.47Q584.60 109.10 581.43 104.61Q578.26 100.12 578.26 93.65Q578.26 87.05 581.43 82.76Q584.60 78.47 590.14 76.29Q595.68 74.12 602.55 74.12H624.33V69.36Q624.33 62.50 620.30 58.54Q616.28 54.58 608.36 54.58Q600.57 54.58 596.21 58.34Q591.86 62.10 590.27 68.44L580.50 65.27Q582.09 59.86 585.52 55.44Q588.95 51.02 594.69 48.31Q600.44 45.60 608.49 45.60Q620.90 45.60 627.76 52.01Q634.62 58.41 634.62 70.02V99.20Q634.62 103.16 638.32 103.16H644.26V112.00H635.15Q630.80 112.00 628.16 109.56Q625.52 107.12 625.52 103.02V102.36H623.93Q622.48 104.87 620.04 107.58Q617.60 110.28 613.37 112.07Q609.15 113.85 602.42 113.85ZM603.60 104.87Q612.84 104.87 618.59 99.39Q624.33 93.92 624.33 84.02V82.56H602.94Q596.74 82.56 592.71 85.27Q588.69 87.98 588.69 93.39Q588.69 98.80 592.85 101.84Q597.00 104.87 603.60 104.87Z"/></g></svg></a>
     <nav class="tabs" id="tabs" aria-label="Main">
-      <a href="mosatalk" data-route="talk">MosaTalk</a>
-      <a href="mosaminutes" data-route="minutes">MosaMinutes</a>
-      <a href="mosascore" data-route="score">MosaScore</a>
-      <a href="on-premise" data-route="onprem">Why on-prem</a>
-      <a href="languages" data-route="lang">Taiwan languages</a>
-      <a href="research" data-route="research">Research</a>
+      <a href="hakka" data-route="hakka">Hakka</a>
+      <a href="taigi" data-route="taigi">Taigi</a>
+      <a href="indigenous" data-route="indig">Indigenous</a>
+      <a href="on-premise" data-route="onprem">On-prem</a>
+      <a href="research" data-route="research">Team &amp; research</a>
       <i class="ind" id="ind" aria-hidden="true"></i>
     </nav>
     <a class="lang" id="langsw" data-base="../" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-label="繁體中文">中文</a>
-    <a class="btn solid" href="./#poc" data-route="poc">Request a PoC</a>
+    <a class="btn solid" href="./#poc" data-route="poc">Contact us</a>
   </div>
 </header>
 
 <main id="views">
 
 <!-- ═════════ Home ═════════ -->
-<section class="view on" id="v-home" data-title="Voxmosa | On-prem speech AI for meeting minutes, voice agents and Taiwan&#x27;s languages">
+<section class="view on" id="v-home" data-title="Voxmosa | Speech recognition and synthesis for Hakka, Taigi and Indigenous languages">
   <div class="hero">
     <div class="hero-in">
       <div class="couplet" aria-hidden="true">
         <span>Speech AI that hears <span class="dot">Taiwan,</span></span>
         <span>running in <span class="dot">your own</span> server room.<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span>
       </div>
-      <h1 class="sr-only">On-prem speech AI that hears Taiwan, running in your own server room — Mandarin, Taigi, Hakka, Indigenous languages and English</h1>
+      <h1 class="sr-only">Speech AI that understands Taiwan: speech recognition and synthesis for Hakka, Taigi and Indigenous languages, deployable in your own server room</h1>
       <div class="demo" data-a>
         <div class="demo-top"><span class="rec"></span>Taigi–Mandarin code-switching<span>→ Traditional Chinese transcript</span><em>Sample</em></div>
         <div class="lines" id="lines" role="img" aria-label="Sample transcript of a mixed Mandarin and Taigi conversation, shown in Chinese with English translations. S1: Has the budget for that project been finalized? S2: The board approved it last week — I&#x27;ll send you the minutes shortly. S1: OK — if the numbers change, just tag me. S2: No problem, I&#x27;ll attach the summary and action items too.">
@@ -705,17 +736,47 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         </div>
       </div>
       <div class="intro" data-a style="--d:3">
-        <p>Mandarin, Taigi, Hakka, Indigenous languages and English — all transcribed into Traditional Chinese, with every model running on your own servers.</p>
-        <div class="cta col"><a class="btn solid" href="./#poc" data-route="poc">Request a PoC</a><a class="btn ghost" href="#products" data-scroll>See the products</a></div>
+        <p>Speech recognition and speech synthesis for Hakka, Taigi and Indigenous languages. We train the models ourselves, and they can run on your own servers.</p>
+        <div class="cta col"><a class="btn solid" href="./#poc" data-route="poc">Contact us</a><a class="btn ghost" href="#langs" data-scroll>See the three languages</a></div>
       </div>
       <ul class="tags" data-a style="--d:5"><li>Runs air-gapped</li><li>No per-call API fees</li><li>Models trained in-house</li></ul>
     </div>
     <canvas class="ridge" aria-hidden="true"></canvas>
   </div>
 
-  <div class="band night">
+
+  <div class="band" id="langs">
     <div class="wrap">
-      <p class="kicker"><b>01</b>Data boundary</p>
+      <p class="kicker"><b>01</b>Three languages</p>
+      <h2 class="rv">Hakka, Taigi and Indigenous languages.</h2>
+      <p class="lede rv">Speech recognition turns speech into text; speech synthesis reads text aloud. Every item is labeled honestly: available if it works today, in development if it doesn't yet.</p>
+      <div class="capcards"><a class="capcard rv" href="hakka" data-route="hakka" style="--d:0"><h3>Hakka</h3><span class="psb">All six accents</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st">Available</span></dd></div></dl><p>Verifiable on gohakka.org</p><span class="go">→</span></a><a class="capcard rv" href="taigi" data-route="taigi" style="--d:1"><h3>Taigi</h3><span class="psb">Handles Mandarin–Taigi code-switching</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st none">In development</span></dd></div></dl><p>FSR 2020 industry track, 1st place</p><span class="go">→</span></a><a class="capcard rv" href="indigenous" data-route="indig" style="--d:2"><h3>Indigenous languages</h3><span class="psb">42 languages, 16 peoples</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st">Available</span></dd></div></dl><p>Deployed in the ILRDF Indigenous-language AI system</p><span class="go">→</span></a></div>
+    </div>
+  </div>
+
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <p class="kicker"><b>02</b>Listen</p>
+        <h2>One sentence,<br>six Hakka accents.</h2>
+        <p class="lede">Sixian, Hailu, Dapu, Raoping, Zhao'an and South Sixian, all read by our speech synthesis model.</p>
+      </div>
+      <div class="rv" style="--d:1"><ul class="qcards tts"><li><b>Sixian</b><audio controls preload="none" src="../audio/hakka-sixian.mp3"></audio></li><li><b>Hailu</b><audio controls preload="none" src="../audio/hakka-hailu.mp3"></audio></li><li><b>Dapu</b><audio controls preload="none" src="../audio/hakka-dapu.mp3"></audio></li><li><b>Raoping</b><audio controls preload="none" src="../audio/hakka-raoping.mp3"></audio></li><li><b>Zhao'an</b><audio controls preload="none" src="../audio/hakka-zhaoan.mp3"></audio></li><li><b>South Sixian</b><audio controls preload="none" src="../audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">Tap an accent to listen. All six clips say the same sentence: "Hello everyone, we are a speech company." They are synthesized speech, not human recordings.</p></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>03</b>Verifiable</p>
+      <h2 class="rv">Don't take our word for it.<br>Check the third-party record.</h2>
+      <ol class="awards" style="margin-top:clamp(28px,3.6vw,44px)"><li class="rv" style="--d:0"><b>2025</b><strong>Best Technical Paper Award</strong><span>O-COCOSDA 2025</span></li><li class="rv" style="--d:1"><b>2022</b><strong>Hakka speech recognition, general track, 1st place</strong><span>FSR 2022</span></li><li class="rv" style="--d:2"><b>2020</b><strong>Taigi speech recognition, industry track, 1st place</strong><span>FSR 2020</span></li><li class="rv" style="--d:3"><b>2018</b><strong>Mandarin speech recognition, industry track, 2nd place</strong><span>FSR 2018</span></li><li class="rv" style="--d:4"><b>2008</b><strong>Best Student Paper Award</strong><span>ISCSLP 2008</span></li></ol>
+      <div class="hlinks rv"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org (Hakka)</a><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF (Indigenous)</a><a class="link ext" href="https://huggingface.co/formospeech" target="_blank" rel="noopener">Hugging Face / formospeech</a><a class="link" href="research" data-route="research">41 publications</a></div>
+    </div>
+  </div>
+
+  <div class="band tone">
+    <div class="wrap">
+      <p class="kicker"><b>04</b>Data boundary</p>
       <h2 class="rv">Audio never uploaded.<br>Transcripts never leave your server room.</h2>
       <div class="bd rv" role="img" aria-label="Audio, transcripts, summaries, voiceprints, domain dictionaries and all four models stay inside your server room. Nothing is sent to the internet.">
         <div class="bd-room">
@@ -730,64 +791,165 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
     </div>
   </div>
 
-  <div class="band" id="products">
+
+  <div class="band">
     <div class="wrap">
-      <p class="kicker"><b>02</b>Products</p>
-      <h2 class="rv">Three products, one principle.</h2>
-      <div class="pcards">
-        <a class="pcard rv" href="mosatalk" data-route="talk">
-          <span class="no">01<span>Real-time</span></span>
-          <h3>MosaTalk</h3><span class="psb">On-prem AI voice agent</span>
-          <p>About one second from when the caller stops talking to when the AI answers — and callers can interrupt anytime.</p>
-          <div class="viz"><div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:90%"></i><i style="height:55%"></i></div><span class="go">→</span></div>
-        </a>
-        <a class="pcard rv" href="mosaminutes" data-route="minutes" style="--d:1">
-          <span class="no">02<span>After the meeting</span></span>
-          <h3>MosaMinutes</h3><span class="psb">On-prem AI meeting minutes</span>
-          <p>Transcript, speakers, summary and action items — edit while you listen until it's ready to send.</p>
-          <div class="viz"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><span class="go">→</span></div>
-        </a>
-        <a class="pcard rv" href="mosascore" data-route="score" style="--d:2">
-          <span class="no">03<span class="badge">Validating</span></span>
-          <h3>MosaScore</h3><span class="psb">On-prem call analytics</span>
-          <p>Every call heard in full, every utterance tagged with emotion and intent.</p>
-          <div class="viz"><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M2 34 L28 26 L66 16 L98 4"/></svg><span class="go">→</span></div>
-        </a>
+      <p class="kicker"><b>05</b>Team</p>
+      <div class="team">
+        <div class="person rv"><p class="role">Advisor</p><h3>Hung-Shin Lee <span lang="zh-Hant-TW">李鴻欣</span></h3><p class="ttl">Full-time Assistant Professor, National Taiwan Normal University <span lang="zh-Hant-TW">（國立臺灣師範大學 AI 跨域應用研究所 專任助理教授）</span></p><p>Ph.D. in Electrical Engineering, National Taiwan University.</p></div>
       </div>
+      <p class="fine rv"><a class="link" href="research" data-route="research">The team's publications and awards</a></p>
     </div>
   </div>
 
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>03</b>Numbers we've run ourselves</p>
-      <div class="nums rv">
-        <div><strong>≈1<small>s</small></strong><p>From the end of speech to the AI's reply</p></div>
-        <div><strong>10<small>streams</small></strong><p>Live transcription on one NVIDIA DGX Spark GB10</p></div>
-        <div><strong>5<small>languages</small></strong><p>Built in, all transcribed into Traditional Chinese</p></div>
-        <div><strong>1<small>GPU</small></strong><p>Runs the whole system, recognition and summaries included</p></div>
-      </div>
+      <p class="kicker"><b>06</b>Working with us</p>
+      <h2 class="rv">How we work with you.</h2>
+      <ul class="pts c3" style="margin-top:clamp(28px,3.6vw,44px)"><li class="rv"><i>01</i><b>Government projects and grants</b><span>We join as the technical partner for speech recognition and synthesis: models, deployment and maintenance.</span></li><li class="rv" style="--d:1"><i>02</i><b>On-prem deployment and upkeep</b><span>Models run in your own server room. We provide the initial model, then keep maintaining and updating it.</span></li><li class="rv" style="--d:2"><i>03</i><b>Tuned to your setting</b><span>We adapt the models to your accents, terminology and recording conditions.</span></li></ul>
+      <div class="cta" style="margin-top:28px"><a class="btn solid" href="./#poc" data-route="poc">Contact us</a></div>
     </div>
   </div>
 
-  <div class="band deep">
+  <div class="band">
     <div class="wrap">
-      <p class="kicker"><b>04</b>Reproducible evaluation · coming soon</p>
       <div class="vd rv">
         <div>
-          <h2 style="font-size:clamp(24px,3vw,40px)">"What's your recognition accuracy?"</h2>
-          <p class="cer" aria-label="Character error rate: we leave this blank">CER ＝ <i></i> %</p>
+          <h2 style="font-size:clamp(24px,3vw,40px)">"What's your speech recognition accuracy?"</h2>
+          <p class="cer" aria-label="Character error rate: we don't fill in this blank">CER = <i></i> %</p>
         </div>
         <div>
-          <p style="font:700 clamp(18px,1.9vw,25px)/1.6 var(--serif)">Marketing numbers mean nothing. Reproducible numbers do.</p>
-          <p class="lede">The number that matters most is the one you measure on your own recordings in a proof of concept.</p>
+          <p style="font:700 clamp(18px,1.9vw,25px)/1.6 var(--serif)">Marketing numbers mean nothing. Reproducible ones do.</p>
+          <p class="lede">The number that matters most to you is the one from a proof of concept on your own recordings.</p>
           <div class="cta" style="margin-top:26px"><a class="btn solid" href="./#poc" data-route="poc">Test it on your own audio</a></div>
         </div>
       </div>
     </div>
   </div>
 </section>
+<section class="view" id="v-hakka" data-title="Hakka speech recognition and synthesis | All six accents - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="Six accents, not one left out."><span aria-hidden="true">Six accents,</span><span aria-hidden="true">not one <span class="dot">left out</span>.<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Hakka</p>
+        <h1><span class="pname">Hakka</span><span class="psub">Speech recognition and synthesis in all six accents</span></h1>
+        <p class="lede">Sixian, Hailu, Dapu, Raoping, Zhao'an and South Sixian. Our team built the recognition and synthesis models, and they run publicly on Gohakka, so you can listen and check for yourself.</p>
+        <div class="pstats">
+          <div><b>6</b><span>Hakka accents</span></div><div><b>2</b><span>Recognition and synthesis</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="pl-listen"><p class="kicker"><b>Listen</b>One sentence, six accents</p><ul class="qcards tts"><li><b>Sixian</b><audio controls preload="none" src="../audio/hakka-sixian.mp3"></audio></li><li><b>Hailu</b><audio controls preload="none" src="../audio/hakka-hailu.mp3"></audio></li><li><b>Dapu</b><audio controls preload="none" src="../audio/hakka-dapu.mp3"></audio></li><li><b>Raoping</b><audio controls preload="none" src="../audio/hakka-raoping.mp3"></audio></li><li><b>Zhao'an</b><audio controls preload="none" src="../audio/hakka-zhaoan.mp3"></audio></li><li><b>South Sixian</b><audio controls preload="none" src="../audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">Tap an accent to listen. All six clips say the same sentence: "Hello everyone, we are a speech company." They are synthesized speech, not human recordings.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">What works today</h3>
+        <table class="mx"><thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Speech recognition<small>speech to text</small></th><td><span class="st">Available, all six accents</span></td></tr><tr><th scope="row">Speech synthesis<small>text to speech</small></th><td><span class="st">Available, all six accents</span></td></tr><tr><th scope="row">MosaMinutes meetings</th><td><span class="st half">Model ready, integration in progress</span></td></tr><tr><th scope="row">MosaTalk voice agent</th><td><span class="st none">Planned</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <h3 class="sub">You can check this</h3>
+        <blockquote><span lang="zh-Hant-TW">「客語語音合成、語音識別技術由牧仁資訊研發」</span><br><small style="font:400 14px/1.6 var(--sans);color:var(--t2)">"Hakka speech synthesis and recognition technology developed by Voxmosa (牧仁資訊)."</small></blockquote>
+        <p class="fine" style="margin-top:0">From the Gohakka platform's copyright notice. Don't take our word for it — go look. Gohakka's machine translation and language models are provided by the platform operator, Shunxi Technology (瞬息科技), not by us; the Hakka corpus belongs to the Hakka Affairs Council, and our team handled part of its curation.</p>
+        <p class="fine">First place, general track, Taiwan Hakka Speech Recognition Challenge (FSR 2022).</p>
+        <div class="hlinks"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org</a><a class="link" href="research" data-route="research">Awards and publications</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>Common questions</p>
+      <div class="faq pf rv"><details><summary>Which Hakka accents does recognition support?</summary><p>All six: Sixian, Hailu, Dapu, Raoping, Zhao'an and South Sixian, for both recognition and synthesis. The accents follow the Hakka Affairs Council's classification and can be checked one by one.</p></details><details><summary>Can you synthesize Hakka speech?</summary><p>Yes, in all six accents. You can listen at the top of this page; all six clips say the same sentence.</p></details><details><summary>Can Hakka meetings be transcribed directly?</summary><p>The Hakka recognition model is ready and is being integrated into MosaMinutes. Today, MosaMinutes handles Mandarin, Taigi and English directly. If you need Hakka meeting transcription, start with a proof of concept on your own recordings.</p></details><details><summary>Is Gohakka your product?</summary><p>No. The Hakka speech recognition and synthesis on Gohakka were built by our team; the platform itself and its machine translation and language models are not ours.</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">Test it on your own Hakka recordings</a></p>
+    </div>
+  </div>
+</section>
 
-<!-- ═════════ MosaTalk ═════════ -->
+<section class="view" id="v-taigi" data-title="Taigi speech recognition | Mandarin–Taigi code-switching to Traditional Chinese - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="Mandarin and Taigi, mixed — that's how people really talk."><span aria-hidden="true">Mandarin and Taigi, mixed —</span><span aria-hidden="true">that's how people <span class="dot">really</span> talk.<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Taigi</p>
+        <h1><span class="pname">Taigi</span><span class="psub">Speech recognition that handles Mandarin–Taigi code-switching</span></h1>
+        <p class="lede">Few meetings or customer calls in Taiwan are in pure Taigi. People switch between Mandarin and Taigi from one sentence to the next, with a few English words mixed in, and our models are trained on exactly that.</p>
+        <div class="pstats">
+          <div><b>3</b><span>Mandarin, Taigi and English, mixed</span></div><div><b>1</b><span>FSR 2020 Taigi recognition, industry track</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="demo demo-static" role="img" aria-label="Sample transcript of a mixed Mandarin and Taigi conversation, shown in Chinese. S1: Has the budget for that project been finalized? S2: The board approved it last week — I'll send you the minutes shortly.">
+          <div class="demo-top"><span class="rec"></span>Mandarin–Taigi<span>→ Traditional Chinese</span><em>Sample</em></div>
+          <div class="lines"><p class="ln"><b class="spk">S1</b><span class="tx" lang="nan-Hant-TW"><span class="tg">彼个案子的預算，咱敢有確定落來？</span></span><span class="gl">Has the budget for that project been finalized?</span></p><p class="ln"><b class="spk b">S2</b><span class="tx" lang="zh-Hant-TW">上禮拜董事會通過了，我等一下把會議紀錄寄給你。</span><span class="gl">The board approved it last week — I'll send you the minutes shortly.</span></p></div>
+          <div class="demo-foot"><span class="lg" style="--c:var(--sig)">Taigi</span><span>Sample</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">What works today</h3>
+        <table class="mx"><thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Speech recognition<small>speech to text</small></th><td><span class="st">Available, code-switched speech to Traditional Chinese</span></td></tr><tr><th scope="row">Speech synthesis<small>text to speech</small></th><td><span class="st none">In development</span></td></tr><tr><th scope="row">MosaMinutes meetings</th><td><span class="st">Available</span></td></tr><tr><th scope="row">MosaTalk voice agent</th><td><span class="st half">Understands Taigi, replies in Mandarin</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <div class="quote"><p>Code-switching is the real situation.<small>Models tuned on pure-Taigi audio break down when people switch languages mid-conversation. Ours are trained on how people actually talk in Taiwan's meetings and service calls.</small></p></div>
+        <p class="fine">First place, industry track, Taiwan Taigi Speech Recognition Challenge (FSR 2020).</p>
+        <div class="hlinks"><a class="link" href="research" data-route="research">Awards and publications</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>Common questions</p>
+      <div class="faq pf rv"><details><summary>Can Taigi recordings be transcribed?</summary><p>Yes, including recordings that mix Mandarin and Taigi. MosaMinutes transcribes Taigi into Traditional Chinese with automatic punctuation and speaker labels, all on your own machines.</p></details><details><summary>Can the voice agent reply in Taigi?</summary><p>Today it understands Taigi and replies in Mandarin. Taigi speech synthesis is still in development and is not a deliverable feature.</p></details><details><summary>When will Taigi speech synthesis be available?</summary><p>It is in development, and there is no public timeline yet. We will update this page once there is firm progress.</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">Test it on your own Taigi recordings</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-indig" data-title="Indigenous-language speech recognition and synthesis | 42 languages, 16 peoples - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="Every language deserves to be heard."><span aria-hidden="true">Every language</span><span aria-hidden="true">deserves to be <span class="dot">heard</span>.<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Indigenous Languages</p>
+        <h1><span class="pname">Indigenous languages</span><span class="psub">Speech recognition, synthesis and machine translation for 42 languages of 16 peoples</span></h1>
+        <p class="lede">Our team built these models in a long-term partnership with iThuan (意傳科技). They are deployed in the Indigenous Languages Research and Development Foundation's AI system and published on Hugging Face.</p>
+        <div class="pstats">
+          <div><b>16</b><span>Peoples</span></div><div><b>42</b><span>Languages</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="peoples" role="img" aria-label="Covers all 16 Indigenous peoples recognized by the Council of Indigenous Peoples"><p class="kicker"><b>16</b>Council of Indigenous Peoples classification</p><ul><li>Amis</li><li>Atayal</li><li>Paiwan</li><li>Bunun</li><li>Puyuma</li><li>Rukai</li><li>Tsou</li><li>Saisiyat</li><li>Yami (Tao)</li><li>Thao</li><li>Kavalan</li><li>Truku</li><li>Sakizaya</li><li>Seediq</li><li>Hla'alua</li><li>Kanakanavu</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">What works today</h3>
+        <table class="mx"><thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Speech recognition<small>speech to text</small></th><td><span class="st">Available, 42 languages</span></td></tr><tr><th scope="row">Speech synthesis<small>text to speech</small></th><td><span class="st">Available</span></td></tr><tr><th scope="row">Machine translation</th><td><span class="st">Available</span></td></tr><tr><th scope="row">MosaMinutes meetings</th><td><span class="st half">Model ready, integration in progress</span></td></tr><tr><th scope="row">MosaTalk voice agent</th><td><span class="st none">Not yet</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <h3 class="sub">Where it runs, and how to check</h3>
+        <p class="fine" style="margin-top:0">Our Indigenous-language models were built in a long-term partnership with iThuan, deployed in the Indigenous Languages Research and Development Foundation's AI system, and published on Hugging Face. The corpus belongs to the Council of Indigenous Peoples, and our team handled part of its curation. The count of peoples and languages follows the Council's classification and can be checked item by item.</p>
+        <div class="hlinks"><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF</a><a class="link" href="research" data-route="research">Publications</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>Common questions</p>
+      <div class="faq pf rv"><details><summary>Can Indigenous-language speech be transcribed?</summary><p>Yes. The models cover 42 languages across 16 peoples and are deployed in the ILRDF's Indigenous-language AI system. Integration into MosaMinutes is still in progress.</p></details><details><summary>Do you also do synthesis and translation?</summary><p>Yes. Our team built the Indigenous-language speech synthesis and machine translation models as well.</p></details><details><summary>Where do the numbers 16 and 42 come from?</summary><p>From the Council of Indigenous Peoples' classification: 16 peoples and 42 language varieties, each of which can be checked.</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">Talk to us about Indigenous-language speech</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-talk" data-title="MosaTalk | An on-prem AI voice agent that understands Taigi - Voxmosa">
   <div class="ph">
     <div class="ph-in">
@@ -868,7 +1030,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="band tone">
     <div class="wrap">
       <ul class="pts">
-        <li class="rv"><i>01</i><b>Five languages, one transcript</b><span>Mandarin, Taigi, Hakka, Indigenous languages and English, all into Traditional Chinese.</span></li>
+        <li class="rv"><i>01</i><b>Code-switched speech, one transcript</b><span>Mandarin, Taigi and English into Traditional Chinese; Hakka and Indigenous languages are being integrated.</span></li>
         <li class="rv" style="--d:1"><i>02</i><b>Remembers who's who</b><span>Enroll a voiceprint once; the same speaker is recognized from then on.</span></li>
         <li class="rv" style="--d:2"><i>03</i><b>Edits never get overwritten</b><span>Four independent editing channels that never clobber each other.</span></li>
         <li class="rv" style="--d:3"><i>04</i><b>Ready to send</b><span>Export to Word, plain text or subtitles, with action items as checklists.</span></li>
@@ -892,7 +1054,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="band tone">
     <div class="wrap">
       <p class="kicker"><b>Specs</b>Specs &amp; limitations</p>
-      <dl class="spec rv"><div><dt>Capacity</dt><dd>One NVIDIA DGX Spark GB10 handles 10 live streams; uploads use a batch queue with no stream limit; scales out to multiple machines beyond that.</dd></div><div class="lim"><dt>Online meetings</dt><dd><b>It can't connect directly to Google Meet, Microsoft Teams or Zoom yet</b> — record or upload the audio instead. Direct capture of online-meeting audio is on the roadmap.</dd></div><div><dt>Languages</dt><dd>Mandarin, Taigi, Hakka (six accents), Indigenous languages (42 across 16 peoples) and English, all into Traditional Chinese with automatic punctuation; users can set a default language and accent.</dd></div><div><dt>Speakers</dt><dd>Voiceprint enrollment and automatic matching; you can set the expected number of speakers on upload; if speaker ID fails, you still get the full transcript.</dd></div><div><dt>Export</dt><dd>Word (with attendees, a summary section and action-item checklists), plain text and SRT subtitles.</dd></div><div><dt>Accounts &amp; audit</dt><dd>OIDC single sign-on (self-hosted identity providers supported), tiered permissions, admin actions logged with a required reason, and configurable result retention.</dd></div><div><dt>API</dt><dd>Access tokens for internal systems, synchronous and asynchronous; duplicate requests run only once. Usage is metered separately: quotas for browser users, credits for API calls.</dd></div><div><dt>Data integrity</dt><dd>Every recording is validated before it enters the system; its hash and byte count are logged on receipt, so the original audio's integrity is verifiable.</dd></div><div><dt>Deployment</dt><dd>Containerized, runs on a single machine, works air-gapped. Users need only a modern browser, on desktop or mobile.</dd></div><div><dt>Model sourcing</dt><dd>Built on industry-standard open-source technology and compatible interfaces; where procurement rules restrict model origin, models can be swapped for open-weight models from other sources.</dd></div></dl><div class="blk"><h3 class="h3 rv">More than software</h3><ul class="pts c3"><li class="rv"><i>01</i><b>Hardware and on-site installation</b><span>Tested and installed for you.</span></li><li class="rv" style="--d:1"><i>02</i><b>Continuous model improvement</b><span>Tuned to your real audio conditions and terminology.</span></li><li class="rv" style="--d:2"><i>03</i><b>Reproducible evaluation reports</b><span>On public benchmarks you choose or your own meeting audio.</span></li><li class="rv"><i>04</i><b>Compliance and supply-chain fit</b><span>Access control and audit tailored to your rules.</span></li><li class="rv" style="--d:1"><i>05</i><b>Scenario setup</b><span>Your minutes format and glossary turned into configuration.</span></li><li class="rv" style="--d:2"><i>06</i><b>Maintenance, updates and training</b><span>No in-house AI/MLOps team required.</span></li></ul></div><div class="blk"><h3 class="h3 rv">FAQ</h3><div class="faq pf rv"><details><summary>What is AI meeting transcription?</summary><p>It turns meeting recordings into a transcript automatically, identifies who said what, and writes a summary and action items. MosaMinutes lets you edit while you listen in the same screen, until it's ready to send.</p></details><details><summary>Can it transcribe recordings we already have?</summary><p>Yes. Besides live recording, you can upload existing audio files; uploads go through a batch queue that isn't limited by the number of live streams. The transcript is punctuated, split into paragraphs and labeled by speaker, with a summary and action items.</p></details><details><summary>Can meeting audio stay completely off the cloud?</summary><p>Yes — that's the default, not an add-on. Recording, transcription, summaries and action items all happen on your own servers. It's containerized, runs on a single machine, and works on air-gapped networks.</p></details><details><summary>Does it handle meetings in Taigi and Hakka?</summary><p>Mandarin, Taigi, Hakka, Indigenous languages and English are all transcribed into Traditional Chinese with automatic punctuation. Hakka covers all six accents: Sixian, Hailu, Dapu, Raoping, Zhao'an and South Sixian.</p></details><details><summary>Can it connect directly to Google Meet, Microsoft Teams or Zoom?</summary><p>Not yet. Today you record or upload audio. Capturing online-meeting audio directly from your computer (without a bot joining the call) is on the roadmap, not a deliverable feature.</p></details><details><summary>How many meetings can one machine transcribe at once?</summary><p>One NVIDIA DGX Spark GB10 handles 10 live transcription streams; uploads go through a batch queue with no stream limit. Beyond one machine's capacity, it scales out to multiple machines.</p></details><details><summary>If several people proofread at once, will edits get overwritten?</summary><p>No. Proofreading runs on four independent channels that never overwrite each other. When there's a real conflict, the system doesn't silently pick a side — it flags the exact sentence.</p></details></div></div>
+      <dl class="spec rv"><div><dt>Capacity</dt><dd>One NVIDIA DGX Spark GB10 handles 10 live streams; uploads use a batch queue with no stream limit; scales out to multiple machines beyond that.</dd></div><div class="lim"><dt>Online meetings</dt><dd><b>It can't connect directly to Google Meet, Microsoft Teams or Zoom yet</b> — record or upload the audio instead. Direct capture of online-meeting audio is on the roadmap.</dd></div><div class="lim"><dt>Languages</dt><dd>Mandarin, Taigi (including code-switching) and English, all into Traditional Chinese with automatic punctuation; users can set a default language and accent. <b>Hakka and Indigenous-language models exist but are not yet integrated into this product</b>; integration is in progress.</dd></div><div><dt>Speakers</dt><dd>Voiceprint enrollment and automatic matching; you can set the expected number of speakers on upload; if speaker ID fails, you still get the full transcript.</dd></div><div><dt>Export</dt><dd>Word (with attendees, a summary section and action-item checklists), plain text and SRT subtitles.</dd></div><div><dt>Accounts &amp; audit</dt><dd>OIDC single sign-on (self-hosted identity providers supported), tiered permissions, admin actions logged with a required reason, and configurable result retention.</dd></div><div><dt>API</dt><dd>Access tokens for internal systems, synchronous and asynchronous; duplicate requests run only once. Usage is metered separately: quotas for browser users, credits for API calls.</dd></div><div><dt>Data integrity</dt><dd>Every recording is validated before it enters the system; its hash and byte count are logged on receipt, so the original audio's integrity is verifiable.</dd></div><div><dt>Deployment</dt><dd>Containerized, runs on a single machine, works air-gapped. Users need only a modern browser, on desktop or mobile.</dd></div><div><dt>Model sourcing</dt><dd>Built on industry-standard open-source technology and compatible interfaces; where procurement rules restrict model origin, models can be swapped for open-weight models from other sources.</dd></div></dl><div class="blk"><h3 class="h3 rv">More than software</h3><ul class="pts c3"><li class="rv"><i>01</i><b>Hardware and on-site installation</b><span>Tested and installed for you.</span></li><li class="rv" style="--d:1"><i>02</i><b>Continuous model improvement</b><span>Tuned to your real audio conditions and terminology.</span></li><li class="rv" style="--d:2"><i>03</i><b>Reproducible evaluation reports</b><span>On public benchmarks you choose or your own meeting audio.</span></li><li class="rv"><i>04</i><b>Compliance and supply-chain fit</b><span>Access control and audit tailored to your rules.</span></li><li class="rv" style="--d:1"><i>05</i><b>Scenario setup</b><span>Your minutes format and glossary turned into configuration.</span></li><li class="rv" style="--d:2"><i>06</i><b>Maintenance, updates and training</b><span>No in-house AI/MLOps team required.</span></li></ul></div><div class="blk"><h3 class="h3 rv">FAQ</h3><div class="faq pf rv"><details><summary>What is AI meeting transcription?</summary><p>It turns meeting recordings into a transcript automatically, identifies who said what, and writes a summary and action items. MosaMinutes lets you edit while you listen in the same screen, until it's ready to send.</p></details><details><summary>Can it transcribe recordings we already have?</summary><p>Yes. Besides live recording, you can upload existing audio files; uploads go through a batch queue that isn't limited by the number of live streams. The transcript is punctuated, split into paragraphs and labeled by speaker, with a summary and action items.</p></details><details><summary>Can meeting audio stay completely off the cloud?</summary><p>Yes — that's the default, not an add-on. Recording, transcription, summaries and action items all happen on your own servers. It's containerized, runs on a single machine, and works on air-gapped networks.</p></details><details><summary>Does it handle meetings in Taigi and Hakka?</summary><p>Taigi, yes, including Mandarin–Taigi code-switching; together with Mandarin and English it is transcribed into Traditional Chinese with automatic punctuation. Recognition models for Hakka (all six accents) and Indigenous languages exist and are being integrated into MosaMinutes; they are not a deliverable feature yet.</p></details><details><summary>Can it connect directly to Google Meet, Microsoft Teams or Zoom?</summary><p>Not yet. Today you record or upload audio. Capturing online-meeting audio directly from your computer (without a bot joining the call) is on the roadmap, not a deliverable feature.</p></details><details><summary>How many meetings can one machine transcribe at once?</summary><p>One NVIDIA DGX Spark GB10 handles 10 live transcription streams; uploads go through a batch queue with no stream limit. Beyond one machine's capacity, it scales out to multiple machines.</p></details><details><summary>If several people proofread at once, will edits get overwritten?</summary><p>No. Proofreading runs on four independent channels that never overwrite each other. When there's a real conflict, the system doesn't silently pick a side — it flags the exact sentence.</p></details></div></div>
     </div>
   </div>
 <div class="band"><div class="wrap end rv"><h2>Test it with your own <em>meeting recordings.</em></h2><a class="btn solid" href="./#poc" data-route="poc">Request a PoC</a></div></div>
@@ -1100,7 +1262,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         <h1><span class="pname">Taiwan's languages</span><span class="psub">Taigi, all six Hakka accents, and Indigenous languages</span></h1>
         <p class="lede">Our speech recognition models are trained on architectures we built ourselves — not by tweaking an off-the-shelf model.</p>
         <div class="pstats">
-          <div><b>6</b><span>Hakka accents</span></div><div><b>42</b><span>Indigenous languages, 16 peoples</span></div><div><b>5</b><span>Built-in transcription languages</span></div>
+          <div><b>6</b><span>Hakka accents</span></div><div><b>42</b><span>Indigenous languages, 16 peoples</span></div>
         </div>
       </div>
       <div class="pvis" data-a style="--d:3">
@@ -1114,46 +1276,30 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
       </div>
     </div>
   </div>
-  <div class="band tone">
-    <div class="wrap two">
-      <div class="rv">
-        <h3 class="sub">Which product supports what</h3>
-        <table class="mx">
-          <thead><tr><th scope="col">Language</th><th scope="col">Meeting minutes</th><th scope="col">Voice agent</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Mandarin</th><td><span class="st">Supported</span></td><td><span class="st">Listen &amp; speak</span></td></tr>
-            <tr><th scope="row">Taigi</th><td><span class="st">Supported</span></td><td><span class="st half">Understands; speech planned</span></td></tr>
-            <tr><th scope="row">Hakka</th><td><span class="st">Supported</span></td><td><span class="st none">Planned</span></td></tr>
-            <tr><th scope="row">Indigenous</th><td><span class="st">Supported</span></td><td><span class="st none">Not yet</span></td></tr>
-            <tr><th scope="row">English</th><td><span class="st">Supported</span></td><td><span class="st">Listen &amp; speak</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="rv" style="--d:1">
-        <h3 class="sub">Six Hakka accents <span>Recognition · Synthesis</span></h3>
-        <ul class="qcards tts" style="margin-top:18px"><li><b>Sixian</b><audio controls preload="none" src="../audio/hakka-sixian.mp3"></audio></li><li><b>Hailu</b><audio controls preload="none" src="../audio/hakka-hailu.mp3"></audio></li><li><b>Dapu</b><audio controls preload="none" src="../audio/hakka-dapu.mp3"></audio></li><li><b>Raoping</b><audio controls preload="none" src="../audio/hakka-raoping.mp3"></audio></li><li><b>Zhao'an</b><audio controls preload="none" src="../audio/hakka-zhaoan.mp3"></audio></li><li><b>South Sixian</b><audio controls preload="none" src="../audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">Tap an accent to listen. All six clips say the same sentence: "Hello everyone, we are a speech company." They are synthesized speech, not human recordings.</p>
-        <blockquote><span lang="zh-Hant-TW">「客語語音合成、語音識別技術由牧仁資訊研發」</span><br><small style="font:400 14px/1.6 var(--sans);color:var(--t2)">"Hakka speech synthesis and recognition technology developed by Voxmosa (牧仁資訊)."</small></blockquote>
-        <p class="fine" style="margin-top:0">From the Gohakka platform's copyright notice. Don't take our word for it — go look. Gohakka's machine translation and language models are provided by the platform operator, Shunxi Technology (瞬息科技), not by us; the Hakka corpus belongs to the Hakka Affairs Council, and our team handled part of its preparation.</p>
-        <div class="hlinks"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org</a><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF</a></div>
-      </div>
-    </div>
-  </div>
   <div class="band">
     <div class="wrap">
-      <div class="quote rv"><p>Code-switching is how Taiwan actually talks.<small>Few people in Taiwan's meetings or call centers speak pure Taigi for long. In practice it's a sentence of Mandarin, a sentence of Taigi, with a few English words in between.</small></p></div>
-      <p class="fine rv" style="margin-top:30px">Our Indigenous-language models are built in a long-term partnership with iThuan, deployed in the Indigenous Languages Research and Development Foundation's language AI system, and published on Hugging Face. The corpus belongs to the Council of Indigenous Peoples, and our team handled part of its preparation. Peoples and language counts follow the Council of Indigenous Peoples' classification, and Hakka accents follow the Hakka Affairs Council's six-accent classification — both can be checked item by item.　<a class="link" href="research" data-route="research">Competition results and publications</a></p>
+      <p class="kicker"><b>Three languages</b>Where each stands</p>
+      <div class="capcards"><a class="capcard rv" href="hakka" data-route="hakka" style="--d:0"><h3>Hakka</h3><span class="psb">All six accents</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st">Available</span></dd></div></dl><p>Verifiable on gohakka.org</p><span class="go">→</span></a><a class="capcard rv" href="taigi" data-route="taigi" style="--d:1"><h3>Taigi</h3><span class="psb">Handles Mandarin–Taigi code-switching</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st none">In development</span></dd></div></dl><p>FSR 2020 industry track, 1st place</p><span class="go">→</span></a><a class="capcard rv" href="indigenous" data-route="indig" style="--d:2"><h3>Indigenous languages</h3><span class="psb">42 languages, 16 peoples</span><dl><div><dt>Recognition</dt><dd><span class="st">Available</span></dd></div><div><dt>Synthesis</dt><dd><span class="st">Available</span></dd></div></dl><p>Deployed in the ILRDF Indigenous-language AI system</p><span class="go">→</span></a></div>
     </div>
   </div>
-
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>FAQ</b>FAQ</p>
-      <div class="faq pf rv"><details><summary>Can Taigi recordings be transcribed?</summary><p>Yes, including recordings that mix Taigi and Mandarin. MosaMinutes transcribes Taigi into a Traditional Chinese transcript with automatic punctuation and speaker labels, all on your own machines.</p></details><details><summary>Which Hakka accents does transcription support?</summary><p>All six: Sixian, Hailu, Dapu, Raoping, Zhao'an and South Sixian, for both recognition and synthesis. The classification follows the Hakka Affairs Council's six accents and can be checked item by item.</p></details><details><summary>What about Indigenous languages?</summary><p>MosaMinutes supports 42 languages across 16 Indigenous peoples. Our team built these models in a long-term partnership with iThuan, and they're public on Hugging Face for anyone to download and check. The voice agent doesn't support Indigenous languages yet.</p></details><details><summary>How is this different from a general-purpose speech recognition service?</summary><p>General services usually add local-language support by fine-tuning an existing model, and accuracy drops as accents and code-switching pile up. Our models are trained on architectures we built ourselves, so they can be customized for specific accents, terminology and recording conditions. The other difference is deployment: local-language recordings are often the most sensitive, and general services all run in the cloud.</p></details><details><summary>What is the recognition accuracy?</summary><p>We don't give marketing numbers. Accuracy for local languages depends heavily on accent, recording conditions and how much code-switching there is, so a percentage without a test set means nothing. Character error rates, competitor comparisons, methodology and raw audio will be published in full; until then, the most meaningful number is the one measured on your own recordings.</p></details></div>
+      <h3 class="sub">Which product supports which language</h3>
+      <table class="mx">
+        <thead><tr><th scope="col">Language</th><th scope="col">Meeting transcription</th><th scope="col">Voice agent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mandarin</th><td><span class="st">Supported</span></td><td><span class="st">Listens and speaks</span></td></tr>
+          <tr><th scope="row">Taigi</th><td><span class="st">Supported</span></td><td><span class="st half">Understands; speech in development</span></td></tr>
+          <tr><th scope="row">Hakka</th><td><span class="st half">Model ready, integrating</span></td><td><span class="st none">Planned</span></td></tr>
+          <tr><th scope="row">Indigenous</th><td><span class="st half">Model ready, integrating</span></td><td><span class="st none">Not yet</span></td></tr>
+          <tr><th scope="row">English</th><td><span class="st">Supported</span></td><td><span class="st">Listens and speaks</span></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">"Model ready, integrating": the recognition model exists but is not yet connected to that product.</p>
     </div>
   </div>
 </section>
 
-<!-- ═════════ Research ═════════ -->
 <section class="view" id="v-research" data-title="Team &amp; research | Taiwan multilingual ASR challenge winners and 41 international papers - Voxmosa">
   <div class="band" style="padding-bottom:clamp(36px,5vw,64px)">
     <div class="wrap">
@@ -1176,10 +1322,11 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   </div>
   <div class="band">
     <div class="wrap">
-      <h3 class="sub">Publications <span>41 papers</span></h3>
+      <details class="fold"><summary><h3 class="sub">Publications <span>41 papers</span></h3></summary>
       <div class="filters" id="filters" role="group" aria-label="Filter publications by topic"><button type="button" data-c="all" aria-pressed="true">All<b>41</b></button><button type="button" data-c="tw" aria-pressed="false">Taiwan languages<b>6</b></button><button type="button" data-c="rb" aria-pressed="false">Robust ASR &amp; enhancement<b>15</b></button><button type="button" data-c="sp" aria-pressed="false">Speaker &amp; language ID<b>13</b></button><button type="button" data-c="qa" aria-pressed="false">Quality &amp; assessment<b>7</b></button></div>
       <ul class="pubs" id="publist"><li style="--d:0"><span class="y">2026</span><span class="v">LREC</span><span class="t">TG-ASR: Translation-guided learning with parallel gated cross attention for low-resource automatic speech recognition</span><a href="https://arxiv.org/abs/2602.22039" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:1"><span class="y">2026</span><span class="v">LREC</span><span class="t">Efficient dialect-aware and conditioning for low-resource Taiwanese Hakka speech processing</span><a href="https://arxiv.org/abs/2602.22522" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:2"><span class="y">2026</span><span class="v">TASLP</span><span class="t">Universal robust speech adaptation for cross-domain speech recognition and enhancement</span><a href="https://arxiv.org/abs/2602.04307" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:3"><span class="y">2026</span><span class="v">ICASSP</span><span class="t">SCENE: Semantic-aware codec enhancement with neural embeddings</span><a href="https://arxiv.org/abs/2601.22189" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:4"><span class="y">2026</span><span class="v">Interspeech</span><span class="t">Personalized keyword spotting for user-defined keywords leveraging text-independent speaker verification</span><a href="https://arxiv.org/abs/2606.20106" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:5"><span class="y">2026</span><span class="v">IEEE ICME</span><span class="t">Robust generative audio quality assessment: Disentangling quality from spurious correlations</span><a href="https://arxiv.org/abs/2603.16201" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:6"><span class="y">2025</span><span class="v">O-COCOSDA</span><span class="t">Exploring the impact of data quantity on ASR in extremely low-resource languages</span><a href="https://arxiv.org/abs/2409.08872" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:7"><span class="y">2025</span><span class="v">IEEE ASRU</span><span class="t">Revealing the role of audio channels in ASR performance degradation</span><a href="https://arxiv.org/abs/2508.08967" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:8"><span class="y">2025</span><span class="v">ICASSP</span><span class="t">Channel-aware domain-adaptive generative adversarial network for robust speech recognition</span><a href="https://arxiv.org/abs/2409.12386" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:9"><span class="y">2025</span><span class="v">IEEE ASRU</span><span class="t">QAMRO: Quality-aware adaptive margin ranking optimization for human-aligned assessment of audio generation systems</span><a href="https://arxiv.org/abs/2508.08957" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:10"><span class="y">2025</span><span class="v">APSIPA ASC</span><span class="t">DRASP: A dual-resolution attentive statistics pooling framework for automatic MOS prediction</span><a href="https://arxiv.org/abs/2508.21407" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:11"><span class="y">2024</span><span class="v">O-COCOSDA</span><span class="t">VoxHakka: A dialectally diverse multi-speaker text-to-speech system for Taiwanese Hakka</span><a href="https://arxiv.org/abs/2409.01548" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:12"><span class="y">2024</span><span class="v">IEEE SLT</span><span class="t">Effective noise-aware data simulation for domain-adaptive speech enhancement leveraging dynamic stochastic perturbation</span><a href="https://arxiv.org/abs/2409.01545" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:13"><span class="y">2023</span><span class="v">Interspeech</span><span class="t">A training and inference strategy using noisy and enhanced speech as target for speech enhancement without clean speech</span><a href="https://arxiv.org/abs/2210.15368" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:14"><span class="y">2023</span><span class="v">IEEE SPL</span><span class="t">Multi-target filter and detector for unknown-number speaker diarization</span><a href="https://arxiv.org/abs/2203.16007" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:15"><span class="y">2022</span><span class="v">Interspeech</span><span class="t">Chain-based discriminative autoencoders for speech recognition</span><a href="https://arxiv.org/abs/2203.13687" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">ISCSLP</span><span class="t">Speech-enhanced and noise-aware acoustic modeling for robust speech recognition</span><a href="https://arxiv.org/abs/2203.13696" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">EUSIPCO</span><span class="t">Filter-based discriminative autoencoders for children speech recognition</span><a href="https://arxiv.org/abs/2204.00164" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">Interspeech</span><span class="t">Disentangling the impacts of language and channel variability on speech separation networks</span><a href="https://arxiv.org/abs/2203.16040" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">Interspeech</span><span class="t">AlloST: Low-resource speech translation without source transcription</span><a href="https://arxiv.org/abs/2105.00171" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">CSRC</span><span class="t">The Academia Sinica system for the SLT 2021 children speech recognition challenge</span><span></span></li><li style="--d:16"><span class="y">2021</span><span class="v">Interspeech</span><span class="t">Dual-path filter network: Speaker-aware modeling for speech separation</span><a href="https://arxiv.org/abs/2106.07579" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">APSIPA ASC</span><span class="t">Generation of speaker representations using heterogeneous training batch assembly</span><a href="https://arxiv.org/abs/2203.16646" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2020</span><span class="v">O-COCOSDA</span><span class="t">Using Taigi dramas with Mandarin Chinese subtitles to improve Taigi speech recognition</span><span></span></li><li style="--d:16"><span class="y">2020</span><span class="v">CHiME</span><span class="t">The Academia Sinica systems of speech recognition and speaker diarization for the CHiME-6 challenge</span><span></span></li><li style="--d:16"><span class="y">2020</span><span class="v">TASLP</span><span class="t">Subspace-based representation and learning for phonotactic spoken language recognition</span><a href="https://arxiv.org/abs/2203.15576" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2019</span><span class="v">Interspeech</span><span class="t">Exploring the encoder layers of discriminative autoencoders for LVCSR</span><span></span></li><li style="--d:16"><span class="y">2019</span><span class="v">O-COCOSDA</span><span class="t">Mandarin mispronunciation detection and diagnosis feedback using articulatory attributes based multi-task learning</span><span></span></li><li style="--d:16"><span class="y">2019</span><span class="v">APSIPA ASC</span><span class="t">Multi-task learning for acoustic modeling using articulatory attributes</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">Interspeech</span><span class="t">Discriminative autoencoders for acoustic modeling</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">IJCLCLP</span><span class="t">A replay spoofing detection system based on discriminative autoencoders</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">ICASSP</span><span class="t">Discriminative autoencoders for speaker verification</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">ROCLING</span><span class="t">Speaker diarization based on i-vector PLDA scoring and using GMM-HMM forced alignment</span><span></span></li><li style="--d:16"><span class="y">2016</span><span class="v">Interspeech</span><span class="t">Minimization of regression and ranking losses with shallow neural networks on automatic sincerity evaluation</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">Interspeech</span><span class="t">Clustering-based i-vector formulation for speaker recognition</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">ICASSP</span><span class="t">Speaker verification using kernel-based binary classifiers with binary operation derived features</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">Interspeech</span><span class="t">Ensemble of machine learning algorithms for cognitive and physical speaker load detection</span><span></span></li><li style="--d:16"><span class="y">2013</span><span class="v">ICASSP</span><span class="t">Subspace-based phonotactic language recognition using multivariate dynamic linear models</span><span></span></li><li style="--d:16"><span class="y">2012</span><span class="v">Interspeech</span><span class="t">Subspace-based feature representation and learning for language recognition</span><span></span></li><li style="--d:16"><span class="y">2009</span><span class="v">IEEE ASRU</span><span class="t">Generalized likelihood ratio discriminant analysis</span><span></span></li><li style="--d:16"><span class="y">2007</span><span class="v">IEEE ASRU</span><span class="t">Training data selection for improving discriminative training of acoustic models</span><span></span></li></ul>
-      <h3 class="sub" style="margin-top:clamp(48px,6vw,80px)">Press <span>In Chinese</span></h3>
+      </details>
+      <details class="fold"><summary><h3 class="sub">Press <span>In Chinese</span></h3></summary>
       <ul class="press">
         <li><time>2026.07</time><a href="https://hakkanews.tw/2026/07/29/294068/" target="_blank" rel="noopener">Hakka fairy tales and two-host podcasts in one second: inside "Hakka GPT"</a><span>Hakka News</span></li>
         <li><time>2025.08</time><a href="https://udn.com/news/story/7240/8962411" target="_blank" rel="noopener">Tackling two major challenges in AI speech technology</a><span>Economic Daily News</span></li>
@@ -1188,13 +1335,15 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         <li><time>2024.09</time><a href="https://www.sinotrade.com.tw/richclub/news/66e29f8332ba0c933165c586" target="_blank" rel="noopener">Cross-domain speech enhancement shows AI innovation</a><span>Economic Daily News</span></li>
       </ul>
       <p class="fine">Headlines translated from Chinese. Coverage of technology led by core team members at previous organizations.</p>
+      </details>
     </div>
   </div>
 
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>Notes</b>Research notes · in preparation</p>
+      <details class="fold" style="margin-top:0;border-top:0"><summary><p class="kicker" style="margin:0"><b>Notes</b>Research notes · in preparation</p></summary>
       <p class="lede rv" style="margin-top:0">Technical articles, evaluation methodology and observations on Taiwanese speech data — where we'll spell out what "academic rigor" means in practice.</p><ul class="pts c3" style="margin-top:22px"><li class="rv"><i>Coming soon</i><b>How to evaluate Taigi speech recognition fairly</b></li><li class="rv" style="--d:1"><i>Coming soon</i><b>Fitting three models into one GPU's memory</b></li><li class="rv" style="--d:2"><i>Coming soon</i><b>Why meeting proofreading shouldn't be "last write wins"</b></li></ul>
+      </details>
     </div>
   </div>
 </section>
@@ -1267,10 +1416,12 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         </ul>
       </nav>
       <nav class="foot-col" aria-label="Architecture and track record">
-        <h4>Architecture &amp; track record</h4>
+        <h4>Languages &amp; technology</h4>
         <ul>
           <li><a href="on-premise" data-route="onprem">On-prem deployment</a></li>
-          <li><a href="languages" data-route="lang">Taiwan language models</a></li>
+          <li><a href="hakka" data-route="hakka">Hakka speech recognition &amp; synthesis</a></li>
+          <li><a href="taigi" data-route="taigi">Taigi speech recognition</a></li>
+          <li><a href="indigenous" data-route="indig">Indigenous-language speech</a></li>
           <li><a href="research" data-route="research">Team &amp; 41 publications</a></li>
           <li><a href="./#poc" data-route="poc">Request a proof of concept</a></li>
         </ul>
@@ -1430,9 +1581,12 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   });
 
   /* ── 畫面切換（支援獨立多頁 SEO + History API 無縫轉場 + Hash 相容） ── */
-  var routes = ['home', 'talk', 'minutes', 'score', 'onprem', 'lang', 'research', 'poc'];
+  var routes = ['home', 'hakka', 'taigi', 'indig', 'onprem', 'research', 'lang', 'talk', 'minutes', 'score', 'poc'];
   var fileMap = {
     'home': 'index.html',
+    'hakka': 'hakka.html',
+    'taigi': 'taigi.html',
+    'indig': 'indigenous.html',
     'talk': 'mosatalk.html',
     'minutes': 'mosaminutes.html',
     'score': 'mosascore.html',
@@ -1579,7 +1733,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         name: 'MosaMinutes', n: Z ? '最多同時進行幾場會議' : 'Meetings running at the same time',
         host: Z ? 'NVIDIA DGX Spark GB10（128 GB 統一記憶體），原廠 DGX OS' : 'NVIDIA DGX Spark GB10 (128 GB unified memory), stock DGX OS',
         count: function(n){ var u = Math.ceil(n / 10); return Z ? (u + ' 台' + (u > 1 ? '（多機配置）' : '') + '：一台可即時轉錄 10 場會議，實測值') : (u + (u > 1 ? ' units (multi-node)' : ' unit') + ': one unit transcribes 10 meetings live, measured'); },
-        lang: { zh: [OK, Z ? '支援' : 'Supported'], tw: [OK, Z ? '支援' : 'Supported'], hk: [OK, Z ? '支援，六腔' : 'Supported, all six accents'], 'in': [OK, Z ? '支援，16 族 42 語' : 'Supported, 42 languages'], en: [OK, Z ? '支援' : 'Supported'] },
+        lang: { zh: [OK, Z ? '支援' : 'Supported'], tw: [OK, Z ? '支援' : 'Supported'], hk: [HALF, Z ? '模型已有，整合中' : 'Model ready, integrating'], 'in': [HALF, Z ? '模型已有，整合中' : 'Model ready, integrating'], en: [OK, Z ? '支援' : 'Supported'] },
         net: function(c){ return Z ? '容器化，單機即可運行' + (c ? '，完全不需連外' : '') : 'Containerized, runs on a single machine' + (c ? ', no outbound access needed' : ''); },
         notes: [Z ? '目前不能直接接 Google Meet、Teams、Zoom，以錄音或上傳音檔進行' : 'Cannot join Google Meet, Teams or Zoom directly yet; record or upload audio instead']
       },

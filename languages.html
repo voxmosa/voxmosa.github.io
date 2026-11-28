@@ -429,6 +429,38 @@ html:not(.js) .rv{opacity:1;transform:none}
 .qcards li{border:1.5px solid var(--ink);border-radius:6px;padding:16px 10px 13px;text-align:center}
 .qcards b{display:block;font:900 clamp(20px,2vw,26px)/1.2 var(--serif)}
 .qcards span{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;margin-top:10px;color:var(--mute)}
+/* 能力卡（首頁、語言總覽）：一種語言一張，辨識與合成的現況照實標 */
+.capcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px);margin-top:clamp(28px,3.6vw,44px)}
+.capcard{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:8px;padding:clamp(20px,2.2vw,28px);background:var(--paper);transition:transform .25s var(--e),box-shadow .25s}
+.capcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,20,19,.1)}
+.capcard h3{font:900 clamp(26px,2.6vw,34px)/1.2 var(--serif)}
+.capcard .psb{font:500 12px/1.5 var(--mono);color:var(--acc);margin-top:6px}
+.capcard dl{margin:18px 0 14px;border-top:2px solid var(--ink)}
+.capcard dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.capcard dt{font-weight:700}
+.capcard p{font-size:13.5px;color:var(--t2);flex:1}
+.capcard .go{align-self:flex-end;font-size:20px;margin-top:10px}
+.mx tbody th small{display:block;font:500 11px/1.4 var(--mono);color:var(--mute);margin-top:2px}
+.pl-listen{width:100%;max-width:440px}.pl-listen .kicker{margin-bottom:14px}
+.peoples{width:100%;max-width:440px}.peoples .kicker{margin-bottom:14px}
+.peoples ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.peoples li{border:1.5px solid var(--ink);border-radius:6px;padding:10px 6px;text-align:center;font:700 15px/1.3 var(--serif)}
+.demo-static{max-width:520px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:clamp(20px,2.6vw,32px)}
+.person{border-top:2px solid var(--ink);padding-top:16px}
+.person .role{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--acc)}
+.person h3{font:900 clamp(24px,2.4vw,30px)/1.3 var(--serif);margin:10px 0 6px}
+.person h3 span{font-size:.7em;margin-left:6px}
+.person .ttl{font-weight:700;font-size:15px;margin-bottom:6px}
+.person p{font-size:14.5px;color:var(--t2);line-height:1.65}
+/* 研究頁：內容全部保留，預設收合 */
+.fold{border-top:2px solid var(--ink);margin-top:clamp(28px,3.6vw,44px)}
+.fold>summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer;list-style:none;padding:18px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0}
+.fold>summary::after{content:"＋";font:500 20px/1 var(--mono);color:var(--acc)}
+.fold[open]>summary::after{content:"－"}
+@media(max-width:860px){.capcards{grid-template-columns:1fr}.peoples ul{grid-template-columns:repeat(3,1fr)}}
 /* 客語六腔合成示範：沒有 JavaScript 時用瀏覽器原生播放器；有 JS 時整張卡片就是播放鍵 */
 .qcards.tts li{position:relative;transition:background-color .2s,color .2s}
 .qcards.tts audio{display:block;width:100%;height:34px;margin-top:10px}
@@ -666,30 +698,29 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="nav-in">
     <a class="logo" href="./" data-route="home" aria-label="Voxmosa 首頁"><svg class="wm" aria-hidden="true" focusable="false" viewBox="3.30 19.60 640.96 94.90" fill="none"><path class="wv" d="M31.15 112.00 3.30 19.60H14.78L40.00 105.27H41.71L66.92 19.60H78.41L50.56 112.00Z" fill="currentColor"/><g transform="translate(88.24, 44.66) scale(0.5844)" stroke="currentColor" stroke-linecap="round" fill="none"><circle class="wc" cx="60" cy="60" r="51" stroke-width="17" pathLength="1"/><path class="wa a1" style="--k:0" d="M118.1 8 A78 78 0 0 1 118.1 112" stroke-width="13"/><path class="wa a2" style="--k:1" d="M150.1 8 A104 104 0 0 1 150.1 112" stroke-width="13"/><path class="wa a3" style="--k:2" d="M179.1 8 A130 130 0 0 1 179.1 112" stroke-width="13"/></g><g fill="currentColor"><path class="wl" style="--i:0" d="M200.08 112.00 225.95 79.26 200.87 47.45H213.41L232.68 72.40H234.53L253.67 47.45H266.34L241.13 79.26L267.00 112.00H254.33L234.53 86.26H232.68L212.88 112.00Z"/><path class="wl" style="--i:1" d="M298.16 112.00V47.45H308.32V55.50H310.17Q312.02 52.07 316.24 49.17Q320.46 46.26 328.12 46.26Q335.64 46.26 340.33 49.56Q345.02 52.86 347.13 57.62H348.98Q351.22 52.86 355.77 49.56Q360.33 46.26 368.51 46.26Q374.98 46.26 379.86 48.90Q384.75 51.54 387.59 56.49Q390.42 61.44 390.42 68.31V112.00H380.00V69.23Q380.00 62.76 376.23 59.00Q372.47 55.24 365.74 55.24Q358.61 55.24 354.06 59.86Q349.50 64.48 349.50 73.19V112.00H339.08V69.23Q339.08 62.76 335.31 59.00Q331.55 55.24 324.82 55.24Q317.69 55.24 313.14 59.86Q308.58 64.48 308.58 73.19V112.00Z"/><path class="wl" style="--i:2" d="M448.11 113.85Q438.34 113.85 430.88 109.76Q423.42 105.66 419.27 98.21Q415.11 90.75 415.11 80.58V78.87Q415.11 68.84 419.27 61.31Q423.42 53.79 430.88 49.70Q438.34 45.60 448.11 45.60Q457.88 45.60 465.33 49.70Q472.79 53.79 476.95 61.31Q481.11 68.84 481.11 78.87V80.58Q481.11 90.75 476.95 98.21Q472.79 105.66 465.33 109.76Q457.88 113.85 448.11 113.85ZM448.11 104.48Q458.40 104.48 464.54 97.94Q470.68 91.41 470.68 80.32V79.13Q470.68 68.04 464.54 61.51Q458.40 54.98 448.11 54.98Q437.94 54.98 431.74 61.51Q425.54 68.04 425.54 79.13V80.32Q425.54 91.41 431.74 97.94Q437.94 104.48 448.11 104.48Z"/><path class="wl" style="--i:3" d="M532.46 113.85Q520.44 113.85 512.19 108.30Q503.94 102.76 502.23 90.75L512.13 88.50Q513.18 94.84 516.09 98.47Q518.99 102.10 523.28 103.62Q527.57 105.14 532.46 105.14Q539.72 105.14 543.94 102.23Q548.16 99.33 548.16 94.44Q548.16 89.43 544.14 87.38Q540.11 85.34 533.12 84.02L527.70 83.09Q521.50 82.04 516.35 79.79Q511.20 77.55 508.17 73.72Q505.13 69.89 505.13 64.08Q505.13 55.37 511.86 50.49Q518.60 45.60 529.68 45.60Q540.64 45.60 547.44 50.55Q554.24 55.50 556.22 64.48L546.45 66.99Q545.26 59.99 540.77 57.15Q536.28 54.32 529.68 54.32Q523.08 54.32 519.26 56.76Q515.43 59.20 515.43 63.95Q515.43 68.57 519.06 70.75Q522.69 72.93 528.76 73.98L534.17 74.91Q541.04 76.10 546.51 78.14Q551.99 80.19 555.23 84.02Q558.46 87.84 558.46 94.05Q558.46 103.55 551.40 108.70Q544.34 113.85 532.46 113.85Z"/><path class="wl" style="--i:4" d="M602.42 113.85Q595.68 113.85 590.14 111.47Q584.60 109.10 581.43 104.61Q578.26 100.12 578.26 93.65Q578.26 87.05 581.43 82.76Q584.60 78.47 590.14 76.29Q595.68 74.12 602.55 74.12H624.33V69.36Q624.33 62.50 620.30 58.54Q616.28 54.58 608.36 54.58Q600.57 54.58 596.21 58.34Q591.86 62.10 590.27 68.44L580.50 65.27Q582.09 59.86 585.52 55.44Q588.95 51.02 594.69 48.31Q600.44 45.60 608.49 45.60Q620.90 45.60 627.76 52.01Q634.62 58.41 634.62 70.02V99.20Q634.62 103.16 638.32 103.16H644.26V112.00H635.15Q630.80 112.00 628.16 109.56Q625.52 107.12 625.52 103.02V102.36H623.93Q622.48 104.87 620.04 107.58Q617.60 110.28 613.37 112.07Q609.15 113.85 602.42 113.85ZM603.60 104.87Q612.84 104.87 618.59 99.39Q624.33 93.92 624.33 84.02V82.56H602.94Q596.74 82.56 592.71 85.27Q588.69 87.98 588.69 93.39Q588.69 98.80 592.85 101.84Q597.00 104.87 603.60 104.87Z"/></g></svg></a>
     <nav class="tabs" id="tabs" aria-label="主要導覽">
-      <a href="mosatalk" data-route="talk">MosaTalk</a>
-      <a href="mosaminutes" data-route="minutes">MosaMinutes</a>
-      <a href="mosascore" data-route="score">MosaScore</a>
-      <a href="on-premise" data-route="onprem">為什麼地端</a>
-      <a href="languages" data-route="lang" aria-current="page">臺灣語言</a>
-      <a href="research" data-route="research">研究</a>
+      <a href="hakka" data-route="hakka">客語</a>
+      <a href="taigi" data-route="taigi">台語</a>
+      <a href="indigenous" data-route="indig">族語</a>
+      <a href="on-premise" data-route="onprem">地端部署</a>
+      <a href="research" data-route="research">團隊與研究</a>
       <i class="ind" id="ind" aria-hidden="true"></i>
     </nav>
     <a class="lang" id="langsw" data-base="en/" href="en/languages" hreflang="en" lang="en" aria-label="English version">EN</a>
-    <a class="btn solid" href="./#poc" data-route="poc">申請 PoC</a>
+    <a class="btn solid" href="./#poc" data-route="poc">合作洽詢</a>
   </div>
 </header>
 
 <main id="views">
 
 <!-- ═════════ 首頁 ═════════ -->
-<section class="view" id="v-home" data-title="Voxmosa | 地端語音 AI：AI 會議記錄、語音客服與臺灣本土語言">
+<section class="view" id="v-home" data-title="Voxmosa | 客語、台語、原住民族語的語音辨識與語音合成">
   <div class="hero">
     <div class="hero-in">
       <div class="couplet" aria-hidden="true">
         <span>聽得懂<span class="dot">臺灣</span>的語音<span class="tcy">AI</span>，</span>
         <span>跑在你<span class="dot">自己</span>的機房裡。<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span>
       </div>
-      <h1 class="sr-only">聽得懂臺灣的地端語音 AI，跑在你自己的機房裡 — 支援國語、台語、客語、原住民族語與英語</h1>
+      <h1 class="sr-only">聽得懂臺灣的語音 AI：客語、台語、原住民族語的語音辨識與語音合成，可部署在自己的機房</h1>
       <div class="demo" data-a>
         <div class="demo-top"><span class="rec"></span>國台語夾雜<span>→ 繁體中文逐字稿</span><em>Sample</em></div>
         <div class="lines" id="lines" role="img" aria-label="示意逐字稿，國台語夾雜：S1：彼个案子的預算，咱敢有確定落來？；S2：上禮拜董事會通過了，我等一下把會議紀錄寄給你。；S1：好，數字若有 update 你直接 tag 我就好。；S2：沒問題，摘要跟待辦我一起附上去。">
@@ -704,17 +735,47 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         </div>
       </div>
       <div class="intro" data-a style="--d:3">
-        <p>國語、台語、客語、原住民族語、英語，全部轉為繁體中文——所有模型都運行在貴單位自有的伺服器上。</p>
-        <div class="cta col"><a class="btn solid" href="./#poc" data-route="poc">申請 PoC</a><a class="btn ghost" href="#products" data-scroll>看三項產品</a></div>
+        <p>客語、台語、原住民族語的語音辨識與語音合成。模型由團隊自行訓練，可以部署在貴單位自己的伺服器上。</p>
+        <div class="cta col"><a class="btn solid" href="./#poc" data-route="poc">合作洽詢</a><a class="btn ghost" href="#langs" data-scroll>看三種語言</a></div>
       </div>
       <ul class="tags" data-a style="--d:5"><li>封閉網路可運行</li><li>無按次 API 費用</li><li>模型自行訓練</li></ul>
     </div>
     <canvas class="ridge" aria-hidden="true"></canvas>
   </div>
 
-  <div class="band night">
+
+  <div class="band" id="langs">
     <div class="wrap">
-      <p class="kicker"><b>01</b>資料邊界</p>
+      <p class="kicker"><b>01</b>三種語言</p>
+      <h2 class="rv">客語、台語、原住民族語。</h2>
+      <p class="lede rv">語音辨識把說的話轉成文字，語音合成把文字唸出來。每一項都標明現況：做得到的寫可用，還在做的寫開發中。</p>
+      <div class="capcards"><a class="capcard rv" href="hakka" data-route="hakka" style="--d:0"><h3>客語</h3><span class="psb">六腔全數涵蓋</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st">可用</span></dd></div></dl><p>gohakka.org 可以直接查證</p><span class="go">→</span></a><a class="capcard rv" href="taigi" data-route="taigi" style="--d:1"><h3>台語</h3><span class="psb">國台語夾雜也能轉</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st none">開發中</span></dd></div></dl><p>FSR 2020 產業組第一名</p><span class="go">→</span></a><a class="capcard rv" href="indigenous" data-route="indig" style="--d:2"><h3>原住民族語</h3><span class="psb">16 族 42 語</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st">可用</span></dd></div></dl><p>落地於原語會族語 AI 系統</p><span class="go">→</span></a></div>
+    </div>
+  </div>
+
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <p class="kicker"><b>02</b>聽聽看</p>
+        <h2>同一句話，<br>六種客語腔調。</h2>
+        <p class="lede">四縣、海陸、大埔、饒平、詔安、南四縣，都是我們的語音合成模型唸的。</p>
+      </div>
+      <div class="rv" style="--d:1"><ul class="qcards tts"><li><b>四縣</b><audio controls preload="none" src="audio/hakka-sixian.mp3"></audio></li><li><b>海陸</b><audio controls preload="none" src="audio/hakka-hailu.mp3"></audio></li><li><b>大埔</b><audio controls preload="none" src="audio/hakka-dapu.mp3"></audio></li><li><b>饒平</b><audio controls preload="none" src="audio/hakka-raoping.mp3"></audio></li><li><b>詔安</b><audio controls preload="none" src="audio/hakka-zhaoan.mp3"></audio></li><li><b>南四縣</b><audio controls preload="none" src="audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">點腔調聽聽看。六段講的是同一句話，華語意思是「大家好，我們是語音公司」。以上為語音合成，不是真人錄音。</p></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>03</b>可以查證</p>
+      <h2 class="rv">不用相信我們說的，<br>去看第三方的紀錄。</h2>
+      <ol class="awards" style="margin-top:clamp(28px,3.6vw,44px)"><li class="rv" style="--d:0"><b>2025</b><strong>技術類最佳論文獎</strong><span>O-COCOSDA 2025</span></li><li class="rv" style="--d:1"><b>2022</b><strong>客語語音辨識競賽 一般組第一名</strong><span>FSR 2022</span></li><li class="rv" style="--d:2"><b>2020</b><strong>台語語音辨識競賽 產業組第一名</strong><span>FSR 2020</span></li><li class="rv" style="--d:3"><b>2018</b><strong>國語語音辨識競賽 產業組第二名</strong><span>FSR 2018</span></li><li class="rv" style="--d:4"><b>2008</b><strong>最佳學生論文獎</strong><span>ISCSLP 2008</span></li></ol>
+      <div class="hlinks rv"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org（客語）</a><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF（族語）</a><a class="link ext" href="https://huggingface.co/formospeech" target="_blank" rel="noopener">Hugging Face / formospeech</a><a class="link" href="research" data-route="research">41 篇研究發表</a></div>
+    </div>
+  </div>
+
+  <div class="band tone">
+    <div class="wrap">
+      <p class="kicker"><b>04</b>資料邊界</p>
       <h2 class="rv">音檔不上傳，<br>逐字稿不離開你的機房。</h2>
       <div class="bd rv" role="img" aria-label="音檔、逐字稿、摘要、聲紋、領域字典與四個模型都留在貴單位的機房，沒有任何資料送到外部網路。">
         <div class="bd-room">
@@ -729,48 +790,28 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
     </div>
   </div>
 
-  <div class="band" id="products">
+
+  <div class="band">
     <div class="wrap">
-      <p class="kicker"><b>02</b>三項產品</p>
-      <h2 class="rv">三項產品，同一個原則。</h2>
-      <div class="pcards">
-        <a class="pcard rv" href="mosatalk" data-route="talk">
-          <span class="no">01<span>即時對話</span></span>
-          <h3>MosaTalk</h3><span class="psb">地端 AI 語音客服</span>
-          <p>說完話到 AI 開口約一秒，而且可以隨時插話。</p>
-          <div class="viz"><div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:90%"></i><i style="height:55%"></i></div><span class="go">→</span></div>
-        </a>
-        <a class="pcard rv" href="mosaminutes" data-route="minutes" style="--d:1">
-          <span class="no">02<span>事後記錄</span></span>
-          <h3>MosaMinutes</h3><span class="psb">地端 AI 會議記錄</span>
-          <p>逐字稿、語者、摘要與待辦，邊聽邊改到能直接發出去。</p>
-          <div class="viz"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><span class="go">→</span></div>
-        </a>
-        <a class="pcard rv" href="mosascore" data-route="score" style="--d:2">
-          <span class="no">03<span class="badge">效度驗證中</span></span>
-          <h3>MosaScore</h3><span class="psb">地端通話品質分析</span>
-          <p>每一通都被完整聽過，逐句標上情緒與意圖分數。</p>
-          <div class="viz"><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M2 34 L28 26 L66 16 L98 4"/></svg><span class="go">→</span></div>
-        </a>
+      <p class="kicker"><b>05</b>團隊</p>
+      <div class="team">
+        <div class="person rv"><p class="role">顧問</p><h3>李鴻欣</h3><p class="ttl">國立臺灣師範大學 AI 跨域應用研究所 專任助理教授</p><p>國立臺灣大學電機工程學系博士。</p></div>
       </div>
+      <p class="fine rv"><a class="link" href="research" data-route="research">團隊的研究發表與獲獎</a></p>
     </div>
   </div>
 
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>03</b>自己跑過的數字</p>
-      <div class="nums rv">
-        <div><strong>≈1<small>s</small></strong><p>使用者說完話，到 AI 開口回答</p></div>
-        <div><strong>10<small>線</small></strong><p>單台 NVIDIA DGX Spark GB10 即時轉錄線數</p></div>
-        <div><strong>5<small>語</small></strong><p>產品內建支援語言，一律轉繁體中文</p></div>
-        <div><strong>1<small>張</small></strong><p>GPU 跑完整系統，含辨識與摘要</p></div>
-      </div>
+      <p class="kicker"><b>06</b>合作方式</p>
+      <h2 class="rv">我們怎麼跟你合作。</h2>
+      <ul class="pts c3" style="margin-top:clamp(28px,3.6vw,44px)"><li class="rv"><i>01</i><b>政府計畫與補助</b><span>擔任技術夥伴，負責語音辨識與語音合成的模型、部署與維護。</span></li><li class="rv" style="--d:1"><i>02</i><b>地端部署與維護</b><span>模型放在貴單位自己的機房，提供初始模型，之後持續維護與更新。</span></li><li class="rv" style="--d:2"><i>03</i><b>依場域調整</b><span>針對貴單位的腔調、專業用語與收音環境調整模型。</span></li></ul>
+      <div class="cta" style="margin-top:28px"><a class="btn solid" href="./#poc" data-route="poc">合作洽詢</a></div>
     </div>
   </div>
 
-  <div class="band deep">
+  <div class="band">
     <div class="wrap">
-      <p class="kicker"><b>04</b>可重現的評測報告 · 即將公開</p>
       <div class="vd rv">
         <div>
           <h2 style="font-size:clamp(24px,3vw,40px)">「語音辨識的準確率是多少？」</h2>
@@ -785,8 +826,129 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
     </div>
   </div>
 </section>
+<section class="view" id="v-hakka" data-title="客語語音辨識與語音合成｜六腔全數涵蓋 - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="六種腔調，一個也不少。"><span aria-hidden="true">六種腔調，</span><span aria-hidden="true">一個也<span class="dot">不少</span>。<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Hakka</p>
+        <h1><span class="pname zh">客語</span><span class="psub">語音辨識與語音合成，六腔全數涵蓋</span></h1>
+        <p class="lede">四縣、海陸、大埔、饒平、詔安、南四縣。辨識與合成模型由本團隊研發，公開展示於 Gohakka，可以自己去聽、去查。</p>
+        <div class="pstats">
+          <div><b>6</b><span>客語腔調</span></div><div><b>2</b><span>辨識與合成都有</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="pl-listen"><p class="kicker"><b>試聽</b>同一句話，六種腔調</p><ul class="qcards tts"><li><b>四縣</b><audio controls preload="none" src="audio/hakka-sixian.mp3"></audio></li><li><b>海陸</b><audio controls preload="none" src="audio/hakka-hailu.mp3"></audio></li><li><b>大埔</b><audio controls preload="none" src="audio/hakka-dapu.mp3"></audio></li><li><b>饒平</b><audio controls preload="none" src="audio/hakka-raoping.mp3"></audio></li><li><b>詔安</b><audio controls preload="none" src="audio/hakka-zhaoan.mp3"></audio></li><li><b>南四縣</b><audio controls preload="none" src="audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">點腔調聽聽看。六段講的是同一句話，華語意思是「大家好，我們是語音公司」。以上為語音合成，不是真人錄音。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">現在能做什麼</h3>
+        <table class="mx"><thead><tr><th scope="col">項目</th><th scope="col">現況</th></tr></thead><tbody><tr><th scope="row">語音辨識<small>語音轉文字</small></th><td><span class="st">可用，六腔</span></td></tr><tr><th scope="row">語音合成<small>文字轉語音</small></th><td><span class="st">可用，六腔</span></td></tr><tr><th scope="row">MosaMinutes 會議記錄</th><td><span class="st half">模型已有，整合中</span></td></tr><tr><th scope="row">MosaTalk 語音客服</th><td><span class="st none">規劃中</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <h3 class="sub">這件事可以查證</h3>
+        <blockquote>「客語語音合成、語音識別技術由牧仁資訊研發」</blockquote>
+        <p class="fine" style="margin-top:0">Gohakka 平台版權宣言。你不需要相信我們自己說的，去那裡看就知道。Gohakka 平台的機器翻譯與語言模型由平台方瞬息科技提供，不是我們的部分；客語語料屬於客家委員會，其中一部分的整理工作由本團隊承擔。</p>
+        <p class="fine">2022 年臺灣客語語音辨識競賽（FSR 2022）一般組第一名。</p>
+        <div class="hlinks"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org</a><a class="link" href="research" data-route="research">競賽名次與研究發表</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>常見問題</p>
+      <div class="faq pf rv"><details><summary>客語語音辨識支援哪幾種腔？</summary><p>四縣、海陸、大埔、饒平、詔安、南四縣，六腔全數涵蓋，辨識與合成都是。腔調分類依客家委員會的六腔分類，可以逐項查證。</p></details><details><summary>客語可以做語音合成嗎？</summary><p>可以，六種腔調都有。這一頁上方可以直接試聽，六段講的是同一句話。</p></details><details><summary>客語會議可以直接轉成逐字稿嗎？</summary><p>客語辨識模型已經有了，正在整合進 MosaMinutes 會議記錄；目前會議記錄可以直接處理的是國語、台語與英語。需要客語會議轉錄的單位，可以先用自己的錄音做一次概念驗證。</p></details><details><summary>Gohakka 是你們的產品嗎？</summary><p>不是。Gohakka 上的客語語音辨識與語音合成由本團隊研發；平台本身與平台上的機器翻譯、語言模型都不是我們的。</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">用貴單位的客語錄音驗證一次</a></p>
+    </div>
+  </div>
+</section>
 
-<!-- ═════════ MosaTalk ═════════ -->
+<section class="view" id="v-taigi" data-title="台語語音辨識｜國台語夾雜直接轉繁體中文 - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="國台語夾雜，才是真實的講法。"><span aria-hidden="true">國台語夾雜，</span><span aria-hidden="true">才是<span class="dot">真實</span>的講法。<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Taigi</p>
+        <h1><span class="pname zh">台語</span><span class="psub">語音辨識：國台語夾雜，直接轉繁體中文</span></h1>
+        <p class="lede">臺灣的會議與客服現場很少有人整段講純台語。實際的樣子是一句國語一句台語，中間夾幾個英文詞——我們的模型就是針對這種講法訓練的。</p>
+        <div class="pstats">
+          <div><b>3</b><span>國語、台語、英語夾雜</span></div><div><b>1</b><span>FSR 2020 台語語音辨識 產業組第一名</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="demo demo-static" role="img" aria-label="示意逐字稿，國台語夾雜：S1：彼个案子的預算，咱敢有確定落來？；S2：上禮拜董事會通過了，我等一下把會議紀錄寄給你。">
+          <div class="demo-top"><span class="rec"></span>國台語夾雜<span>→ 繁體中文逐字稿</span><em>Sample</em></div>
+          <div class="lines"><p class="ln"><b class="spk">S1</b><span class="tx"><span class="tg">彼个案子的預算，咱敢有確定落來？</span></span></p><p class="ln"><b class="spk b">S2</b><span class="tx">上禮拜董事會通過了，我等一下把會議紀錄寄給你。</span></p></div>
+          <div class="demo-foot"><span class="lg" style="--c:var(--sig)">台語</span><span>示意畫面</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">現在能做什麼</h3>
+        <table class="mx"><thead><tr><th scope="col">項目</th><th scope="col">現況</th></tr></thead><tbody><tr><th scope="row">語音辨識<small>語音轉文字</small></th><td><span class="st">可用，國台語夾雜轉繁體中文</span></td></tr><tr><th scope="row">語音合成<small>文字轉語音</small></th><td><span class="st none">開發中</span></td></tr><tr><th scope="row">MosaMinutes 會議記錄</th><td><span class="st">可用</span></td></tr><tr><th scope="row">MosaTalk 語音客服</th><td><span class="st half">聽得懂台語，以國語回答</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <div class="quote"><p>國台語夾雜，才是真實情況。<small>針對「純台語音檔」調出來的模型，遇到一句國語一句台語的講法就會掉。我們的模型用的是臺灣會議與客服現場真實的說話方式。</small></p></div>
+        <p class="fine">2020 年臺灣台語語音辨識競賽（FSR 2020）產業組第一名。</p>
+        <div class="hlinks"><a class="link" href="research" data-route="research">競賽名次與研究發表</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>常見問題</p>
+      <div class="faq pf rv"><details><summary>台語錄音可以轉成文字嗎？</summary><p>可以，而且國台語夾雜的錄音也可以。MosaMinutes 會把台語內容轉成繁體中文逐字稿、自動標點分段，並分辨誰在說話。整段處理都在貴單位自己的機器上完成。</p></details><details><summary>AI 語音客服可以用台語回答嗎？</summary><p>目前聽得懂台語、以國語回答。台語的語音合成還在開發中，不是現有可交付功能。</p></details><details><summary>台語語音合成什麼時候會有？</summary><p>正在開發，目前沒有可以公開的時程。有確定的進度會先更新在這一頁。</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">用貴單位的台語錄音驗證一次</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-indig" data-title="原住民族語語音辨識與語音合成｜16 族 42 語 - Voxmosa">
+  <div class="ph wide">
+    <div class="ph-in">
+      <p class="couplet" role="img" aria-label="每一種語言，都值得被聽見。"><span aria-hidden="true">每一種語言，</span><span aria-hidden="true">都值得被<span class="dot">聽見</span>。<i class="seal"><b>語</b><b>地</b><b>音</b><b>端</b></i></span></p>
+      <div class="ptxt" data-a>
+        <p class="crumb">Indigenous Languages</p>
+        <h1><span class="pname zh">原住民族語</span><span class="psub">16 族、42 種語言的語音辨識、語音合成與機器翻譯</span></h1>
+        <p class="lede">模型由本團隊研發，與意傳科技長期合作，落地於原住民族語言研究發展基金會的族語 AI 系統，並公開於 Hugging Face。</p>
+        <div class="pstats">
+          <div><b>16</b><span>族</span></div><div><b>42</b><span>種語言</span></div>
+        </div>
+      </div>
+      <div class="pvis" data-a style="--d:3">
+        <div class="peoples" role="img" aria-label="涵蓋原住民族委員會認定的 16 族"><p class="kicker"><b>16</b>依原住民族委員會的族語分類</p><ul><li>阿美</li><li>泰雅</li><li>排灣</li><li>布農</li><li>卑南</li><li>魯凱</li><li>鄒</li><li>賽夏</li><li>雅美（達悟）</li><li>邵</li><li>噶瑪蘭</li><li>太魯閣</li><li>撒奇萊雅</li><li>賽德克</li><li>拉阿魯哇</li><li>卡那卡那富</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="band tone">
+    <div class="wrap two">
+      <div class="rv">
+        <h3 class="sub">現在能做什麼</h3>
+        <table class="mx"><thead><tr><th scope="col">項目</th><th scope="col">現況</th></tr></thead><tbody><tr><th scope="row">語音辨識<small>語音轉文字</small></th><td><span class="st">可用，16 族 42 語</span></td></tr><tr><th scope="row">語音合成<small>文字轉語音</small></th><td><span class="st">可用</span></td></tr><tr><th scope="row">機器翻譯</th><td><span class="st">可用</span></td></tr><tr><th scope="row">MosaMinutes 會議記錄</th><td><span class="st half">模型已有，整合中</span></td></tr><tr><th scope="row">MosaTalk 語音客服</th><td><span class="st none">尚未進入</span></td></tr></tbody></table>
+      </div>
+      <div class="rv" style="--d:1">
+        <h3 class="sub">落在哪裡、怎麼查證</h3>
+        <p class="fine" style="margin-top:0">原住民族語模型與意傳科技長期合作，落地於原住民族語言研究發展基金會的族語 AI 系統，並公開於 Hugging Face。語料屬於原住民族委員會，其中一部分的整理工作由本團隊承擔。族群與語言數依原住民族委員會的族語分類，可以逐項查證。</p>
+        <div class="hlinks"><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF</a><a class="link" href="research" data-route="research">研究發表</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker"><b>FAQ</b>常見問題</p>
+      <div class="faq pf rv"><details><summary>原住民族語可以轉成逐字稿嗎？</summary><p>可以。模型涵蓋 16 族、42 種語言，目前落地在原住民族語言研究發展基金會的族語 AI 系統；整合進 MosaMinutes 會議記錄還在進行中。</p></details><details><summary>族語也能做語音合成和翻譯嗎？</summary><p>可以。族語的語音合成與機器翻譯模型同樣由本團隊研發。</p></details><details><summary>16 族、42 種語言是怎麼算的？</summary><p>依原住民族委員會的族語分類：16 個族、42 種語言別，可以逐項查證。</p></details></div>
+      <p class="fine rv" style="margin-top:26px"><a class="link" href="./#poc" data-route="poc">洽詢族語語音技術合作</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-talk" data-title="MosaTalk | 聽得懂台語的地端 AI 語音客服 - Voxmosa">
   <div class="ph">
     <div class="ph-in">
@@ -867,7 +1029,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="band tone">
     <div class="wrap">
       <ul class="pts">
-        <li class="rv"><i>01</i><b>五種語言，全轉繁體中文</b><span>國語、台語、客語、原住民族語、英語。</span></li>
+        <li class="rv"><i>01</i><b>國台語夾雜，全轉繁體中文</b><span>國語、台語、英語；客語與原住民族語整合中。</span></li>
         <li class="rv" style="--d:1"><i>02</i><b>記得誰是誰</b><span>聲紋註冊一次，之後自動認出同一個人。</span></li>
         <li class="rv" style="--d:2"><i>03</i><b>校對不會被蓋掉</b><span>四條獨立通道，互不覆蓋。</span></li>
         <li class="rv" style="--d:3"><i>04</i><b>改完就能發</b><span>匯出 Word、純文字、字幕，待辦成勾選清單。</span></li>
@@ -891,7 +1053,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   <div class="band tone">
     <div class="wrap">
       <p class="kicker"><b>規格</b>規格與限制</p>
-      <dl class="spec rv"><div><dt>容量</dt><dd>單台 NVIDIA DGX Spark GB10 可即時 10 線同時轉錄；離線上傳走批次佇列，不受線數限制；超出單機容量可擴充為多機配置。</dd></div><div class="lim"><dt>線上會議</dt><dd><b>目前不能直接接 Google Meet、Microsoft Teams 或 Zoom</b>，做法是錄音或上傳音檔。直接擷取電腦上的線上會議音訊列在開發規劃中。</dd></div><div><dt>語言</dt><dd>國語、台語、客語（六腔）、原住民族語（16 族 42 語）、英語，一律轉為繁體中文並自動標點分段；可設定個人預設語言與口音。</dd></div><div><dt>語者</dt><dd>聲紋註冊與自動比對；上傳時可指定預期發言人數；語者辨識失敗不會讓整場會議失敗，仍產出完整逐字稿。</dd></div><div><dt>匯出</dt><dd>Word（含出席者、摘要區塊，待辦為勾選清單）、純文字、SRT 字幕。</dd></div><div><dt>帳號與稽核</dt><dd>OIDC 單一登入（支援自架身分提供者）、分層權限、管理操作留下紀錄且須填寫原因、可設定結果保留期限。</dd></div><div><dt>程式化 API</dt><dd>以存取權杖供內部系統呼叫，支援同步與非同步，重複請求只執行一次。用量控管：瀏覽器使用者以額度、API 以點數分開計算。</dd></div><div><dt>資料完整性</dt><dd>每份錄音進入系統前先完成驗證；收下的那一刻即記錄雜湊值與位元組數，原始錄音的完整性有據可查。</dd></div><div><dt>部署</dt><dd>容器化部署，單機即可運行，封閉網路不需連外。使用者端為任何現代瀏覽器，電腦與行動裝置皆可。</dd></div><div><dt>模型來源</dt><dd>建構於業界標準開源技術與相容介面；採購規範要求非紅色供應鏈時，可評估替換為其他來源的開放權重模型。</dd></div></dl><div class="blk"><h3 class="h3 rv">導入不只是交付軟體</h3><ul class="pts c3"><li class="rv"><i>01</i><b>主機供應與到場安裝</b><span>經測試驗證後協助完成安裝部署。</span></li><li class="rv" style="--d:1"><i>02</i><b>辨識模型持續改進</b><span>依貴單位的實際語音情境與領域用語持續優化。</span></li><li class="rv" style="--d:2"><i>03</i><b>可重現的評測報告</b><span>以指定公開基準或自備會議音檔評測。</span></li><li class="rv"><i>04</i><b>產業合規與供應鏈客製</b><span>依法規與內控要求客製存取控制與稽核。</span></li><li class="rv" style="--d:1"><i>05</i><b>場景客製化</b><span>把既有紀錄格式、專有名詞表整理成系統設定。</span></li><li class="rv" style="--d:2"><i>06</i><b>維護、更新與教育訓練</b><span>貴單位不需自建 AI／MLOps 團隊。</span></li></ul></div><div class="blk"><h3 class="h3 rv">常見問題</h3><div class="faq pf rv"><details><summary>AI 會議轉錄是什麼？</summary><p>把會議錄音自動轉成逐字稿，同時分辨誰在說話、寫出摘要與待辦事項。MosaMinutes 讓你在同一個畫面裡邊聽邊改，改到能直接發出去為止。</p></details><details><summary>現成的錄音檔可以直接轉成文字嗎？</summary><p>可以。除了現場收音，也能直接上傳既有的錄音檔，離線上傳走批次佇列處理、不受同時線數限制。轉出來的逐字稿一樣會自動標點分段、分辨誰在說話，並產出摘要與待辦。</p></details><details><summary>會議錄音可以完全不上雲嗎？</summary><p>可以，而且這是預設形態、不是附加選項。錄音、逐字稿、摘要與待辦全程在貴單位自己的伺服器上完成，容器化部署、單機即可運行，封閉網路不需連外也能使用。</p></details><details><summary>聽得懂台語和客語的會議嗎？</summary><p>國語、台語、客語、原住民族語、英語五種語言一律轉為繁體中文逐字稿，並自動標點分段。客語涵蓋四縣、海陸、大埔、饒平、詔安、南四縣六腔。</p></details><details><summary>可以直接接 Google Meet、Microsoft Teams 或 Zoom 嗎？</summary><p>目前不行。現在的做法是錄音或上傳音檔。直接擷取電腦上正在進行的線上會議音訊（不需要外部帳號加入會議）列在下一階段的開發方向，還不是現有可交付功能。</p></details><details><summary>一台機器可以同時轉錄幾場會議？</summary><p>一台 NVIDIA DGX Spark GB10 可支援 10 線即時轉錄；離線上傳走批次佇列處理，不受線數限制。需求超出單機容量時可以規模化為多機配置。</p></details><details><summary>多人同時校對，改的東西會不會被蓋掉？</summary><p>不會。校對走四條獨立通道，彼此互不覆蓋，所以不會發生後改的蓋掉先改的。真的衝突時，系統不會自作主張選一邊，而是精確標示到那一句。</p></details></div></div>
+      <dl class="spec rv"><div><dt>容量</dt><dd>單台 NVIDIA DGX Spark GB10 可即時 10 線同時轉錄；離線上傳走批次佇列，不受線數限制；超出單機容量可擴充為多機配置。</dd></div><div class="lim"><dt>線上會議</dt><dd><b>目前不能直接接 Google Meet、Microsoft Teams 或 Zoom</b>，做法是錄音或上傳音檔。直接擷取電腦上的線上會議音訊列在開發規劃中。</dd></div><div class="lim"><dt>語言</dt><dd>國語、台語（含國台語夾雜）、英語，一律轉為繁體中文並自動標點分段；可設定個人預設語言與口音。<b>客語與原住民族語的模型已有，尚未整合進本產品</b>，整合中。</dd></div><div><dt>語者</dt><dd>聲紋註冊與自動比對；上傳時可指定預期發言人數；語者辨識失敗不會讓整場會議失敗，仍產出完整逐字稿。</dd></div><div><dt>匯出</dt><dd>Word（含出席者、摘要區塊，待辦為勾選清單）、純文字、SRT 字幕。</dd></div><div><dt>帳號與稽核</dt><dd>OIDC 單一登入（支援自架身分提供者）、分層權限、管理操作留下紀錄且須填寫原因、可設定結果保留期限。</dd></div><div><dt>程式化 API</dt><dd>以存取權杖供內部系統呼叫，支援同步與非同步，重複請求只執行一次。用量控管：瀏覽器使用者以額度、API 以點數分開計算。</dd></div><div><dt>資料完整性</dt><dd>每份錄音進入系統前先完成驗證；收下的那一刻即記錄雜湊值與位元組數，原始錄音的完整性有據可查。</dd></div><div><dt>部署</dt><dd>容器化部署，單機即可運行，封閉網路不需連外。使用者端為任何現代瀏覽器，電腦與行動裝置皆可。</dd></div><div><dt>模型來源</dt><dd>建構於業界標準開源技術與相容介面；採購規範要求非紅色供應鏈時，可評估替換為其他來源的開放權重模型。</dd></div></dl><div class="blk"><h3 class="h3 rv">導入不只是交付軟體</h3><ul class="pts c3"><li class="rv"><i>01</i><b>主機供應與到場安裝</b><span>經測試驗證後協助完成安裝部署。</span></li><li class="rv" style="--d:1"><i>02</i><b>辨識模型持續改進</b><span>依貴單位的實際語音情境與領域用語持續優化。</span></li><li class="rv" style="--d:2"><i>03</i><b>可重現的評測報告</b><span>以指定公開基準或自備會議音檔評測。</span></li><li class="rv"><i>04</i><b>產業合規與供應鏈客製</b><span>依法規與內控要求客製存取控制與稽核。</span></li><li class="rv" style="--d:1"><i>05</i><b>場景客製化</b><span>把既有紀錄格式、專有名詞表整理成系統設定。</span></li><li class="rv" style="--d:2"><i>06</i><b>維護、更新與教育訓練</b><span>貴單位不需自建 AI／MLOps 團隊。</span></li></ul></div><div class="blk"><h3 class="h3 rv">常見問題</h3><div class="faq pf rv"><details><summary>AI 會議轉錄是什麼？</summary><p>把會議錄音自動轉成逐字稿，同時分辨誰在說話、寫出摘要與待辦事項。MosaMinutes 讓你在同一個畫面裡邊聽邊改，改到能直接發出去為止。</p></details><details><summary>現成的錄音檔可以直接轉成文字嗎？</summary><p>可以。除了現場收音，也能直接上傳既有的錄音檔，離線上傳走批次佇列處理、不受同時線數限制。轉出來的逐字稿一樣會自動標點分段、分辨誰在說話，並產出摘要與待辦。</p></details><details><summary>會議錄音可以完全不上雲嗎？</summary><p>可以，而且這是預設形態、不是附加選項。錄音、逐字稿、摘要與待辦全程在貴單位自己的伺服器上完成，容器化部署、單機即可運行，封閉網路不需連外也能使用。</p></details><details><summary>聽得懂台語和客語的會議嗎？</summary><p>台語可以，國台語夾雜也可以，連同國語、英語一律轉為繁體中文逐字稿，並自動標點分段。客語（六腔）與原住民族語的辨識模型已經有了，正在整合進 MosaMinutes，還不是現有可交付功能。</p></details><details><summary>可以直接接 Google Meet、Microsoft Teams 或 Zoom 嗎？</summary><p>目前不行。現在的做法是錄音或上傳音檔。直接擷取電腦上正在進行的線上會議音訊（不需要外部帳號加入會議）列在下一階段的開發方向，還不是現有可交付功能。</p></details><details><summary>一台機器可以同時轉錄幾場會議？</summary><p>一台 NVIDIA DGX Spark GB10 可支援 10 線即時轉錄；離線上傳走批次佇列處理，不受線數限制。需求超出單機容量時可以規模化為多機配置。</p></details><details><summary>多人同時校對，改的東西會不會被蓋掉？</summary><p>不會。校對走四條獨立通道，彼此互不覆蓋，所以不會發生後改的蓋掉先改的。真的衝突時，系統不會自作主張選一邊，而是精確標示到那一句。</p></details></div></div>
     </div>
   </div>
 <div class="band"><div class="wrap end rv"><h2>用你自己的會議錄音，<em>驗證一次。</em></h2><a class="btn solid" href="./#poc" data-route="poc">申請 PoC</a></div></div>
@@ -1099,7 +1261,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         <h1><span class="pname zh">臺灣本土語言</span><span class="psub">台語、客語六腔與原住民族語</span></h1>
         <p class="lede">我們的語音辨識模型採全自主架構訓練，不是調整市面通用模型的參數。</p>
         <div class="pstats">
-          <div><b>6</b><span>客語腔調</span></div><div><b>42</b><span>原住民族語言，16 族</span></div><div><b>5</b><span>會議轉錄內建語言</span></div>
+          <div><b>6</b><span>客語腔調</span></div><div><b>42</b><span>原住民族語言，16 族</span></div>
         </div>
       </div>
       <div class="pvis" data-a style="--d:3">
@@ -1113,46 +1275,30 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
       </div>
     </div>
   </div>
-  <div class="band tone">
-    <div class="wrap two">
-      <div class="rv">
-        <h3 class="sub">哪個產品支援哪些語言</h3>
-        <table class="mx">
-          <thead><tr><th scope="col">語言</th><th scope="col">會議轉錄</th><th scope="col">語音客服</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">國語</th><td><span class="st">支援</span></td><td><span class="st">聽與說</span></td></tr>
-            <tr><th scope="row">台語</th><td><span class="st">支援</span></td><td><span class="st half">聽得懂；合成規劃中</span></td></tr>
-            <tr><th scope="row">客語</th><td><span class="st">支援</span></td><td><span class="st none">規劃中</span></td></tr>
-            <tr><th scope="row">原住民族語</th><td><span class="st">支援</span></td><td><span class="st none">尚未進入</span></td></tr>
-            <tr><th scope="row">英語</th><td><span class="st">支援</span></td><td><span class="st">聽與說</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="rv" style="--d:1">
-        <h3 class="sub">客語六腔 <span>辨識 · 合成</span></h3>
-        <ul class="qcards tts" style="margin-top:18px"><li><b>四縣</b><audio controls preload="none" src="audio/hakka-sixian.mp3"></audio></li><li><b>海陸</b><audio controls preload="none" src="audio/hakka-hailu.mp3"></audio></li><li><b>大埔</b><audio controls preload="none" src="audio/hakka-dapu.mp3"></audio></li><li><b>饒平</b><audio controls preload="none" src="audio/hakka-raoping.mp3"></audio></li><li><b>詔安</b><audio controls preload="none" src="audio/hakka-zhaoan.mp3"></audio></li><li><b>南四縣</b><audio controls preload="none" src="audio/hakka-nansixian.mp3"></audio></li></ul><p class="fine tts-note">點腔調聽聽看。六段講的是同一句話，華語意思是「大家好，我們是語音公司」。以上為語音合成，不是真人錄音。</p>
-        <blockquote>「客語語音合成、語音識別技術由牧仁資訊研發」</blockquote>
-        <p class="fine" style="margin-top:0">Gohakka 平台版權宣言。你不需要相信我們自己說的，去那裡看就知道。Gohakka 平台的機器翻譯與語言模型由平台方瞬息科技提供，不是我們的部分；客語語料屬於客家委員會，其中一部分的整理工作由本團隊承擔。</p>
-        <div class="hlinks"><a class="link ext" href="https://gohakka.org/" target="_blank" rel="noopener">gohakka.org</a><a class="link ext" href="https://huggingface.co/ILRDF" target="_blank" rel="noopener">Hugging Face / ILRDF</a></div>
-      </div>
-    </div>
-  </div>
   <div class="band">
     <div class="wrap">
-      <div class="quote rv"><p>國台語夾雜，才是真實情況。<small>臺灣的會議與客服現場很少有人整段講純台語。實際的樣子是一句國語一句台語，中間夾幾個英文詞。</small></p></div>
-      <p class="fine rv" style="margin-top:30px">原住民族語模型與意傳科技長期合作，落地於原住民族語言研究發展基金會的族語 AI 系統，並公開於 Hugging Face。語料屬於原住民族委員會，其中一部分的整理工作由本團隊承擔。族群與語言數依原住民族委員會的族語分類，客語腔調依客家委員會的六腔分類——兩者都可以逐項查證。　<a class="link" href="research" data-route="research">競賽名次與研究發表</a></p>
+      <p class="kicker"><b>三種語言</b>各自的現況</p>
+      <div class="capcards"><a class="capcard rv" href="hakka" data-route="hakka" style="--d:0"><h3>客語</h3><span class="psb">六腔全數涵蓋</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st">可用</span></dd></div></dl><p>gohakka.org 可以直接查證</p><span class="go">→</span></a><a class="capcard rv" href="taigi" data-route="taigi" style="--d:1"><h3>台語</h3><span class="psb">國台語夾雜也能轉</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st none">開發中</span></dd></div></dl><p>FSR 2020 產業組第一名</p><span class="go">→</span></a><a class="capcard rv" href="indigenous" data-route="indig" style="--d:2"><h3>原住民族語</h3><span class="psb">16 族 42 語</span><dl><div><dt>語音辨識</dt><dd><span class="st">可用</span></dd></div><div><dt>語音合成</dt><dd><span class="st">可用</span></dd></div></dl><p>落地於原語會族語 AI 系統</p><span class="go">→</span></a></div>
     </div>
   </div>
-
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>FAQ</b>常見問題</p>
-      <div class="faq pf rv"><details><summary>台語錄音可以轉成文字嗎？</summary><p>可以，而且國台語夾雜的錄音也可以。MosaMinutes 會把台語內容轉成繁體中文逐字稿、自動標點分段，並分辨誰在說話。整段處理都在貴單位自己的機器上完成。</p></details><details><summary>客語逐字稿支援哪幾種腔？</summary><p>四縣、海陸、大埔、饒平、詔安、南四縣，六腔全數涵蓋，辨識與合成都是。腔調分類依客家委員會的六腔分類，可以逐項查證。</p></details><details><summary>原住民族語的逐字稿呢？</summary><p>MosaMinutes 支援 16 族、42 種語言。這些模型由本團隊研發，與意傳科技長期合作，並公開在 Hugging Face 上讓任何人下載檢驗。語音客服目前還沒有族語。</p></details><details><summary>跟直接用通用的語音辨識服務差在哪？</summary><p>通用服務的本土語言能力通常是在既有模型上微調出來的，腔調與夾雜講法一多就會掉。我們的模型採全自主架構訓練，可以針對特定腔調、領域用語與收音環境做深度客製。另一個差別是部署形態：本土語言的錄音往往同時是最敏感的內容，而通用服務都在雲端。</p></details><details><summary>辨識率有多少？</summary><p>這一題我們不給行銷數字。本土語言的辨識率跟腔調、收音環境與夾雜程度高度相關，脫離測試集談一個百分比沒有意義。字元錯誤率、競品對照、測試方法論與原始音檔會完整公開；在那之前，最有意義的數字是拿貴單位自己的錄音實測出來的那一個。</p></details></div>
+      <h3 class="sub">哪個產品支援哪些語言</h3>
+      <table class="mx">
+        <thead><tr><th scope="col">語言</th><th scope="col">會議轉錄</th><th scope="col">語音客服</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">國語</th><td><span class="st">支援</span></td><td><span class="st">聽與說</span></td></tr>
+          <tr><th scope="row">台語</th><td><span class="st">支援</span></td><td><span class="st half">聽得懂；合成開發中</span></td></tr>
+          <tr><th scope="row">客語</th><td><span class="st half">模型已有，整合中</span></td><td><span class="st none">規劃中</span></td></tr>
+          <tr><th scope="row">原住民族語</th><td><span class="st half">模型已有，整合中</span></td><td><span class="st none">尚未進入</span></td></tr>
+          <tr><th scope="row">英語</th><td><span class="st">支援</span></td><td><span class="st">聽與說</span></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">「模型已有，整合中」：語音辨識模型已經有了，但還沒接進該產品。</p>
     </div>
   </div>
 </section>
 
-<!-- ═════════ 研究 ═════════ -->
 <section class="view" id="v-research" data-title="團隊與研究 - Voxmosa">
   <div class="band" style="padding-bottom:clamp(36px,5vw,64px)">
     <div class="wrap">
@@ -1175,10 +1321,11 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   </div>
   <div class="band">
     <div class="wrap">
-      <h3 class="sub">研究發表 <span>41 Publications</span></h3>
+      <details class="fold"><summary><h3 class="sub">研究發表 <span>41 Publications</span></h3></summary>
       <div class="filters" id="filters" role="group" aria-label="依主題篩選研究發表"><button type="button" data-c="all" aria-pressed="true">全部<b>41</b></button><button type="button" data-c="tw" aria-pressed="false">臺灣多語言<b>6</b></button><button type="button" data-c="rb" aria-pressed="false">強健辨識與增強<b>15</b></button><button type="button" data-c="sp" aria-pressed="false">語者與語言辨識<b>13</b></button><button type="button" data-c="qa" aria-pressed="false">語音品質與評測<b>7</b></button></div>
       <ul class="pubs" id="publist"><li style="--d:0"><span class="y">2026</span><span class="v">LREC</span><span class="t">TG-ASR: Translation-guided learning with parallel gated cross attention for low-resource automatic speech recognition</span><a href="https://arxiv.org/abs/2602.22039" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:1"><span class="y">2026</span><span class="v">LREC</span><span class="t">Efficient dialect-aware and conditioning for low-resource Taiwanese Hakka speech processing</span><a href="https://arxiv.org/abs/2602.22522" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:2"><span class="y">2026</span><span class="v">TASLP</span><span class="t">Universal robust speech adaptation for cross-domain speech recognition and enhancement</span><a href="https://arxiv.org/abs/2602.04307" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:3"><span class="y">2026</span><span class="v">ICASSP</span><span class="t">SCENE: Semantic-aware codec enhancement with neural embeddings</span><a href="https://arxiv.org/abs/2601.22189" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:4"><span class="y">2026</span><span class="v">Interspeech</span><span class="t">Personalized keyword spotting for user-defined keywords leveraging text-independent speaker verification</span><a href="https://arxiv.org/abs/2606.20106" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:5"><span class="y">2026</span><span class="v">IEEE ICME</span><span class="t">Robust generative audio quality assessment: Disentangling quality from spurious correlations</span><a href="https://arxiv.org/abs/2603.16201" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:6"><span class="y">2025</span><span class="v">O-COCOSDA</span><span class="t">Exploring the impact of data quantity on ASR in extremely low-resource languages</span><a href="https://arxiv.org/abs/2409.08872" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:7"><span class="y">2025</span><span class="v">IEEE ASRU</span><span class="t">Revealing the role of audio channels in ASR performance degradation</span><a href="https://arxiv.org/abs/2508.08967" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:8"><span class="y">2025</span><span class="v">ICASSP</span><span class="t">Channel-aware domain-adaptive generative adversarial network for robust speech recognition</span><a href="https://arxiv.org/abs/2409.12386" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:9"><span class="y">2025</span><span class="v">IEEE ASRU</span><span class="t">QAMRO: Quality-aware adaptive margin ranking optimization for human-aligned assessment of audio generation systems</span><a href="https://arxiv.org/abs/2508.08957" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:10"><span class="y">2025</span><span class="v">APSIPA ASC</span><span class="t">DRASP: A dual-resolution attentive statistics pooling framework for automatic MOS prediction</span><a href="https://arxiv.org/abs/2508.21407" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:11"><span class="y">2024</span><span class="v">O-COCOSDA</span><span class="t">VoxHakka: A dialectally diverse multi-speaker text-to-speech system for Taiwanese Hakka</span><a href="https://arxiv.org/abs/2409.01548" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:12"><span class="y">2024</span><span class="v">IEEE SLT</span><span class="t">Effective noise-aware data simulation for domain-adaptive speech enhancement leveraging dynamic stochastic perturbation</span><a href="https://arxiv.org/abs/2409.01545" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:13"><span class="y">2023</span><span class="v">Interspeech</span><span class="t">A training and inference strategy using noisy and enhanced speech as target for speech enhancement without clean speech</span><a href="https://arxiv.org/abs/2210.15368" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:14"><span class="y">2023</span><span class="v">IEEE SPL</span><span class="t">Multi-target filter and detector for unknown-number speaker diarization</span><a href="https://arxiv.org/abs/2203.16007" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:15"><span class="y">2022</span><span class="v">Interspeech</span><span class="t">Chain-based discriminative autoencoders for speech recognition</span><a href="https://arxiv.org/abs/2203.13687" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">ISCSLP</span><span class="t">Speech-enhanced and noise-aware acoustic modeling for robust speech recognition</span><a href="https://arxiv.org/abs/2203.13696" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">EUSIPCO</span><span class="t">Filter-based discriminative autoencoders for children speech recognition</span><a href="https://arxiv.org/abs/2204.00164" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2022</span><span class="v">Interspeech</span><span class="t">Disentangling the impacts of language and channel variability on speech separation networks</span><a href="https://arxiv.org/abs/2203.16040" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">Interspeech</span><span class="t">AlloST: Low-resource speech translation without source transcription</span><a href="https://arxiv.org/abs/2105.00171" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">CSRC</span><span class="t">The Academia Sinica system for the SLT 2021 children speech recognition challenge</span><span></span></li><li style="--d:16"><span class="y">2021</span><span class="v">Interspeech</span><span class="t">Dual-path filter network: Speaker-aware modeling for speech separation</span><a href="https://arxiv.org/abs/2106.07579" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2021</span><span class="v">APSIPA ASC</span><span class="t">Generation of speaker representations using heterogeneous training batch assembly</span><a href="https://arxiv.org/abs/2203.16646" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2020</span><span class="v">O-COCOSDA</span><span class="t">Using Taigi dramas with Mandarin Chinese subtitles to improve Taigi speech recognition</span><span></span></li><li style="--d:16"><span class="y">2020</span><span class="v">CHiME</span><span class="t">The Academia Sinica systems of speech recognition and speaker diarization for the CHiME-6 challenge</span><span></span></li><li style="--d:16"><span class="y">2020</span><span class="v">TASLP</span><span class="t">Subspace-based representation and learning for phonotactic spoken language recognition</span><a href="https://arxiv.org/abs/2203.15576" target="_blank" rel="noopener">arXiv ↗</a></li><li style="--d:16"><span class="y">2019</span><span class="v">Interspeech</span><span class="t">Exploring the encoder layers of discriminative autoencoders for LVCSR</span><span></span></li><li style="--d:16"><span class="y">2019</span><span class="v">O-COCOSDA</span><span class="t">Mandarin mispronunciation detection and diagnosis feedback using articulatory attributes based multi-task learning</span><span></span></li><li style="--d:16"><span class="y">2019</span><span class="v">APSIPA ASC</span><span class="t">Multi-task learning for acoustic modeling using articulatory attributes</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">Interspeech</span><span class="t">Discriminative autoencoders for acoustic modeling</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">IJCLCLP</span><span class="t">A replay spoofing detection system based on discriminative autoencoders</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">ICASSP</span><span class="t">Discriminative autoencoders for speaker verification</span><span></span></li><li style="--d:16"><span class="y">2017</span><span class="v">ROCLING</span><span class="t">Speaker diarization based on i-vector PLDA scoring and using GMM-HMM forced alignment</span><span></span></li><li style="--d:16"><span class="y">2016</span><span class="v">Interspeech</span><span class="t">Minimization of regression and ranking losses with shallow neural networks on automatic sincerity evaluation</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">Interspeech</span><span class="t">Clustering-based i-vector formulation for speaker recognition</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">ICASSP</span><span class="t">Speaker verification using kernel-based binary classifiers with binary operation derived features</span><span></span></li><li style="--d:16"><span class="y">2014</span><span class="v">Interspeech</span><span class="t">Ensemble of machine learning algorithms for cognitive and physical speaker load detection</span><span></span></li><li style="--d:16"><span class="y">2013</span><span class="v">ICASSP</span><span class="t">Subspace-based phonotactic language recognition using multivariate dynamic linear models</span><span></span></li><li style="--d:16"><span class="y">2012</span><span class="v">Interspeech</span><span class="t">Subspace-based feature representation and learning for language recognition</span><span></span></li><li style="--d:16"><span class="y">2009</span><span class="v">IEEE ASRU</span><span class="t">Generalized likelihood ratio discriminant analysis</span><span></span></li><li style="--d:16"><span class="y">2007</span><span class="v">IEEE ASRU</span><span class="t">Training data selection for improving discriminative training of acoustic models</span><span></span></li></ul>
-      <h3 class="sub" style="margin-top:clamp(48px,6vw,80px)">媒體報導 <span>Press</span></h3>
+      </details>
+      <details class="fold"><summary><h3 class="sub">媒體報導 <span>Press</span></h3></summary>
       <ul class="press">
         <li><time>2026.07</time><a href="https://hakkanews.tw/2026/07/29/294068/" target="_blank" rel="noopener">一秒生成客語童話與雙人 Podcast！「客家 GPT」超神功能曝光</a><span>客新聞</span></li>
         <li><time>2025.08</time><a href="https://udn.com/news/story/7240/8962411" target="_blank" rel="noopener">攻克 AI 語音技術兩大挑戰</a><span>經濟日報</span></li>
@@ -1187,13 +1334,15 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         <li><time>2024.09</time><a href="https://www.sinotrade.com.tw/richclub/news/66e29f8332ba0c933165c586" target="_blank" rel="noopener">跨域語音增強技術，展現 AI 創新實力</a><span>經濟日報</span></li>
       </ul>
       <p class="fine">以上為核心團隊成員於過往任職單位主導之技術所獲報導。</p>
+      </details>
     </div>
   </div>
 
   <div class="band tone">
     <div class="wrap">
-      <p class="kicker"><b>筆記</b>研究筆記 · 籌備中</p>
+      <details class="fold" style="margin-top:0;border-top:0"><summary><p class="kicker" style="margin:0"><b>筆記</b>研究筆記 · 籌備中</p></summary>
       <p class="lede rv" style="margin-top:0">技術文章、評測方法論、臺灣語音資料的觀察。這一區會是我們把「學術精神」講清楚的地方。</p><ul class="pts c3" style="margin-top:22px"><li class="rv"><i>即將發布</i><b>如何公正評測台語語音辨識</b></li><li class="rv" style="--d:1"><i>即將發布</i><b>單張 GPU 上的三模型顯存配置</b></li><li class="rv" style="--d:2"><i>即將發布</i><b>為什麼會議校對不該用「後蓋前」</b></li></ul>
+      </details>
     </div>
   </div>
 </section>
@@ -1266,10 +1415,12 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         </ul>
       </nav>
       <nav class="foot-col" aria-label="架構與實績">
-        <h4>架構與實績</h4>
+        <h4>語言與技術</h4>
         <ul>
           <li><a href="on-premise" data-route="onprem">地端私有化部署架構</a></li>
-          <li><a href="languages" data-route="lang">臺灣本土語言模型</a></li>
+          <li><a href="hakka" data-route="hakka">客語語音辨識與合成</a></li>
+          <li><a href="taigi" data-route="taigi">台語語音辨識</a></li>
+          <li><a href="indigenous" data-route="indig">原住民族語語音技術</a></li>
           <li><a href="research" data-route="research">團隊與 41 篇研究發表</a></li>
           <li><a href="./#poc" data-route="poc">申請概念驗證 (PoC)</a></li>
         </ul>
@@ -1429,9 +1580,12 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
   });
 
   /* ── 畫面切換（支援獨立多頁 SEO + History API 無縫轉場 + Hash 相容） ── */
-  var routes = ['home', 'talk', 'minutes', 'score', 'onprem', 'lang', 'research', 'poc'];
+  var routes = ['home', 'hakka', 'taigi', 'indig', 'onprem', 'research', 'lang', 'talk', 'minutes', 'score', 'poc'];
   var fileMap = {
     'home': 'index.html',
+    'hakka': 'hakka.html',
+    'taigi': 'taigi.html',
+    'indig': 'indigenous.html',
     'talk': 'mosatalk.html',
     'minutes': 'mosaminutes.html',
     'score': 'mosascore.html',
@@ -1578,7 +1732,7 @@ html:not(.js) main:has(#poc:target)>#v-poc{display:block}
         name: 'MosaMinutes', n: Z ? '最多同時進行幾場會議' : 'Meetings running at the same time',
         host: Z ? 'NVIDIA DGX Spark GB10（128 GB 統一記憶體），原廠 DGX OS' : 'NVIDIA DGX Spark GB10 (128 GB unified memory), stock DGX OS',
         count: function(n){ var u = Math.ceil(n / 10); return Z ? (u + ' 台' + (u > 1 ? '（多機配置）' : '') + '：一台可即時轉錄 10 場會議，實測值') : (u + (u > 1 ? ' units (multi-node)' : ' unit') + ': one unit transcribes 10 meetings live, measured'); },
-        lang: { zh: [OK, Z ? '支援' : 'Supported'], tw: [OK, Z ? '支援' : 'Supported'], hk: [OK, Z ? '支援，六腔' : 'Supported, all six accents'], 'in': [OK, Z ? '支援，16 族 42 語' : 'Supported, 42 languages'], en: [OK, Z ? '支援' : 'Supported'] },
+        lang: { zh: [OK, Z ? '支援' : 'Supported'], tw: [OK, Z ? '支援' : 'Supported'], hk: [HALF, Z ? '模型已有，整合中' : 'Model ready, integrating'], 'in': [HALF, Z ? '模型已有，整合中' : 'Model ready, integrating'], en: [OK, Z ? '支援' : 'Supported'] },
         net: function(c){ return Z ? '容器化，單機即可運行' + (c ? '，完全不需連外' : '') : 'Containerized, runs on a single machine' + (c ? ', no outbound access needed' : ''); },
         notes: [Z ? '目前不能直接接 Google Meet、Teams、Zoom，以錄音或上傳音檔進行' : 'Cannot join Google Meet, Teams or Zoom directly yet; record or upload audio instead']
       },
